@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vrCraft Handyman — Cedar Park, TX | Repairs, Installs & Home Projects</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="vrCraft Handyman serves Cedar Park, Leander, Round Rock, Georgetown and Pflugerville. Drywall, painting, TV mounting, doors, fences, and more. Send photos for a free estimate.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%2316202b%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2254%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20fill%3D%22%23fff%22%3EVR%3C/text%3E%3Crect%20x%3D%2214%22%20y%3D%2266%22%20width%3D%2272%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23f7f3ec%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2269.5%22%20width%3D%2228%22%20height%3D%2211%22%20rx%3D%225.5%22%20fill%3D%22%2316202b%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2275%22%20r%3D%224%22%20fill%3D%22%23d9662b%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   vrCraft — brand settings. Change colors here.
+   ========================================================= */
+:root{
+  --ink:#16202b;        /* dark navy / charcoal */
+  --ink-2:#243243;
+  --cream:#f7f3ec;      /* warm background */
+  --paper:#ffffff;
+  --copper:#d9662b;     /* main accent (Texas clay / copper) */
+  --copper-dk:#b8521d;
+  --sage:#5f7a5e;       /* secondary accent */
+  --line:#e4ddd0;
+  --muted:#5d6670;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(22,32,43,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:16px}
+h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--copper)}
+.section{padding:96px 0}
+.section-head{max-width:640px;margin-bottom:48px}
+.section-head h2{font-size:clamp(2rem,4vw,2.9rem);margin:12px 0 14px;font-weight:800}
+.section-head p{color:var(--muted);font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:10px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-primary{background:var(--copper);color:#fff}
+.btn-primary:hover{background:var(--copper-dk);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-2)}
+svg.i{width:20px;height:20px;flex:none}
+
+/* ---------- Page loader (Concept B: spirit level) ---------- */
+#vr-loader{position:fixed;inset:0;z-index:9999;background:#16202b;display:grid;place-items:center;
+  opacity:0;animation:vrl-in .25s ease .35s forwards;transition:opacity .5s ease .35s,visibility .5s ease .35s}
+#vr-loader.done{opacity:0!important;visibility:hidden}
+.vrl-box{display:flex;flex-direction:column;align-items:center;gap:18px}
+.vrl-word{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:900;font-size:56px;line-height:.9;letter-spacing:-2px;color:#fff}
+.vrl-word b{color:#d9662b}
+.vrl-level{position:relative;width:240px;height:24px;border-radius:12px;background:#f7f3ec}
+.vrl-vial{position:absolute;left:60px;right:60px;top:5px;bottom:5px;border-radius:7px;background:#16202b;overflow:hidden}
+.vrl-vial::before,.vrl-vial::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:#3a4b60}
+.vrl-vial::before{left:44px}.vrl-vial::after{right:44px}
+.vrl-bubble{position:absolute;top:3px;left:2px;width:26px;height:8px;border-radius:4px;background:#d9662b;
+  animation:vrl-seek 1.8s cubic-bezier(.45,0,.55,1) infinite}
+#vr-loader.done .vrl-bubble{animation:none;left:47px;transition:left .35s cubic-bezier(.2,1.4,.4,1)}
+.vrl-tag{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#8b97a5}
+@keyframes vrl-in{to{opacity:1}}
+/* bubble "searching for level": swings, overshoots, settles, repeats */
+@keyframes vrl-seek{0%{left:2px}30%{left:92px}55%{left:28px}75%{left:62px}88%{left:42px}100%{left:2px}}
+@media (prefers-reduced-motion:reduce){.vrl-bubble{animation:none;left:47px}}
+/* ---------- Header ---------- */
+.topbar{background:var(--ink);color:#cfd6de;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar a{color:#fff;font-weight:600}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:11px;font-family:Archivo;font-weight:900;font-size:1.45rem}
+.logo-mark{width:40px;height:40px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.logo b{color:var(--copper)}
+nav.links{display:flex;gap:20px;font-weight:500;font-size:.95rem;white-space:nowrap}
+.logo small{white-space:nowrap}
+.nav-cta .btn{white-space:nowrap}
+@media (max-width:1320px){.nav-cta .phone-link{display:none}}
+nav.links a:hover{color:var(--copper)}
+.nav-cta{display:flex;gap:12px;align-items:center;margin-left:16px}
+.nav-cta .btn{padding:11px 18px;font-size:.92rem}
+.burger{display:none;background:none;border:0;cursor:pointer}
+@media (max-width:1240px){
+  nav.links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--cream);flex-direction:column;padding:20px 22px;gap:16px;border-bottom:1px solid var(--line)}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .nav-cta .phone-link{display:none}
+}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 400px at 85% 20%,rgba(217,102,43,.28),transparent 60%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 80px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 80px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:90px;padding-bottom:100px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:900;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--copper)}
+.hero p.lead{font-size:1.15rem;color:#c9d1da;max-width:540px;margin-bottom:34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap;color:#c9d1da;font-size:.92rem}
+.hero-badges span{display:flex;align-items:center;gap:8px}
+.hero-badges svg{color:var(--copper)}
+.hero-card{background:var(--paper);color:var(--ink);border-radius:18px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hero-card h3{font-size:1.35rem;margin-bottom:6px}
+.hero-card p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.steps-mini{list-style:none;display:grid;gap:14px;margin-bottom:24px}
+.steps-mini li{display:flex;gap:14px;align-items:flex-start}
+.steps-mini .n{width:32px;height:32px;border-radius:50%;background:var(--cream);color:var(--copper);display:grid;place-items:center;font-weight:800;font-family:Archivo;flex:none}
+.steps-mini b{display:block}
+.steps-mini small{color:var(--muted)}
+.hero-card .btn{width:100%}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr;padding-top:60px;padding-bottom:70px}}
+
+/* ---------- Trust strip ---------- */
+.strip{background:var(--copper);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px}
+.strip div{display:flex;align-items:center;gap:12px;font-weight:600}
+@media (max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}}
+
+/* ---------- Services ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.25s;position:relative}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.svc .ico{width:52px;height:52px;border-radius:12px;background:var(--cream);display:grid;place-items:center;color:var(--copper);margin-bottom:18px}
+.svc .ico svg{width:26px;height:26px}
+.svc h3{font-size:1.2rem;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc.soon{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc.soon p{color:#b7c0ca}
+.svc.soon .ico{background:var(--ink-2)}
+.tag{position:absolute;top:20px;right:20px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--copper);color:#fff;padding:4px 10px;border-radius:30px}
+@media (max-width:960px){.services-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.services-grid{grid-template-columns:1fr}}
+
+/* ---------- Gallery ---------- */
+.gallery-bg{background:var(--paper)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{padding:9px 18px;border-radius:30px;border:1px solid var(--line);background:var(--cream);font:inherit;font-weight:500;cursor:pointer;transition:.2s}
+.filters button.active,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--cream);cursor:pointer}
+.work.tall{grid-row:span 2;aspect-ratio:auto}
+.work img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.work:hover img{transform:scale(1.05)}
+.work .ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;color:#a39a8b;font-size:.85rem;
+  background:repeating-linear-gradient(45deg,#efe9df 0 12px,#f5f0e8 12px 24px)}
+.work .ph svg{width:40px;height:40px;margin:0 auto 8px;color:#c8bca9}
+.work figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(22,32,43,.85));color:#fff;font-weight:600}
+.work figcaption small{display:block;font-weight:400;color:#d6dce2;font-size:.8rem}
+.work.hide{display:none}
+@media (max-width:860px){.gallery{grid-template-columns:1fr 1fr}.work.tall{grid-row:auto;aspect-ratio:4/3}}
+@media (max-width:520px){.gallery{grid-template-columns:1fr}}
+.lightbox{position:fixed;inset:0;background:rgba(10,14,20,.92);display:none;place-items:center;z-index:100;padding:30px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:85vh;border-radius:10px}
+.lightbox button{position:absolute;top:20px;right:26px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
+
+/* ---------- Prices ---------- */
+.prices-bg{background:var(--paper)}
+.calc{display:grid;grid-template-columns:1.3fr .7fr;gap:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:56px;border:1px solid var(--line)}
+.calc-opts{padding:32px;background:var(--cream)}
+.calc-opts h3{font-size:1.5rem;margin-bottom:4px}
+.calc-opts>p{color:var(--muted);margin-bottom:22px}
+.cgroup{margin-bottom:20px}
+.cgroup h4{font-family:Inter;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.copts{display:flex;flex-wrap:wrap;gap:8px}
+.copt{position:relative}
+.copt input{position:absolute;opacity:0;pointer-events:none}
+.copt span{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:.92rem;transition:.15s}
+.copt span em{font-style:normal;color:var(--copper);font-weight:700;font-size:.85rem}
+.copt input:checked+span{border-color:var(--copper);background:#fff4ec;box-shadow:0 0 0 3px rgba(217,102,43,.12)}
+.copt input:focus-visible+span{outline:2px solid var(--copper)}
+.calc-total{background:var(--ink);color:#fff;padding:32px;display:flex;flex-direction:column;gap:14px}
+.calc-total small{color:#9aa5b1;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+.calc-total .big{font-family:Archivo;font-weight:900;font-size:3.4rem;line-height:1;color:var(--copper)}
+.calc-total ul{list-style:none;font-size:.9rem;color:#c9d1da;display:grid;gap:6px;flex:1;align-content:start}
+.calc-total li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #33445a;padding-bottom:6px}
+.calc-total p{font-size:.8rem;color:#9aa5b1}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.min-note{display:flex;gap:16px;align-items:center;background:var(--ink);color:#fff;border-radius:var(--radius);padding:20px 24px;margin-bottom:28px;flex-wrap:wrap}
+.min-note b{font-family:Archivo;font-size:1.4rem;color:var(--copper)}
+.min-note span{color:#c9d1da}
+.plist{columns:2;column-gap:20px}
+.pcat{break-inside:avoid;background:var(--cream);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.pcat h3{font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.pcat summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:0}
+.pcat summary::-webkit-details-marker{display:none}
+.pcat[open] summary{margin-bottom:12px}
+.pcat .cnt{font-size:.75rem;color:var(--muted);background:#fff;border-radius:20px;padding:2px 10px}
+.pcat .cnt::after{content:" ▾"}.pcat[open] .cnt::after{content:" ▴"}
+.pcat h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--copper)}
+.prow{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .n{font-weight:500}
+.prow .n small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+.prow .p{font-family:Archivo;font-weight:800;white-space:nowrap;color:var(--ink)}
+.prow.addon .n{padding-left:14px;color:#3d4955}
+.prow.addon .p{color:var(--copper)}
+.fine{color:var(--muted);font-size:.85rem;margin-top:8px}
+@media (max-width:820px){.plist{columns:1}}
+/* before / after */
+.ba{position:relative;width:100%;height:100%;overflow:hidden;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.ba .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lbl{position:absolute;top:12px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(22,32,43,.75);color:#fff;padding:4px 10px;border-radius:20px;pointer-events:none}
+.ba .lbl.b{left:12px}.ba .lbl.a{right:12px;background:var(--copper)}
+.work.has-ba{cursor:default}
+.work.has-ba figcaption{pointer-events:none}
+/* ---------- FAQ ---------- */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq-wrap>*{min-width:0}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--copper);font-weight:800;font-size:1.2rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px;font-size:.95rem}
+.referral{margin-top:26px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px;display:grid;gap:6px}
+.referral b{font-family:Archivo;font-size:1.15rem}.referral span{color:#c9d1da}.referral strong{color:var(--copper)}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:10px}}
+/* ---------- About ---------- */
+.about-bg{background:var(--cream)}
+.about{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:center}
+.about>*{min-width:0}
+.about-photo{position:relative}
+.about-photo img,.about-ph{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--copper),var(--shadow)}
+.about-photo::after{content:"Owner · Cedar Park";position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:var(--ink);color:#fff;font:600 12px/1 Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:9px 14px;border-radius:30px;white-space:nowrap}
+.about-ph{display:grid;place-items:center;background:var(--ink);color:var(--copper);font-family:Archivo;font-weight:900;font-size:8rem}
+.about-h{font-size:clamp(2rem,4vw,2.8rem);margin:12px 0 18px;font-weight:800}
+.about-h em{font-style:normal;color:var(--copper)}
+.about p{color:var(--muted);font-size:1.05rem;margin-bottom:12px}
+.about-list{list-style:none;display:grid;gap:12px;margin-top:18px}
+.about-list li{display:flex;gap:12px}
+.about-list svg{color:var(--copper);margin-top:3px}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:28px}.about-photo{max-width:280px}}
+/* ---------- Process ---------- */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.process div{padding:28px 24px;border-top:3px solid var(--copper);background:var(--paper);border-radius:0 0 var(--radius) var(--radius)}
+.process div::before{counter-increment:s;content:"0" counter(s);font-family:Archivo;font-weight:900;font-size:2.2rem;color:var(--line);display:block;margin-bottom:6px}
+.process h3{font-size:1.1rem;margin-bottom:6px}
+.process p{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.process{grid-template-columns:1fr 1fr}}
+
+/* ---------- Reviews ---------- */
+.reviews-bg{background:var(--ink);color:#fff}
+.reviews-bg .section-head p{color:#b7c0ca}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:var(--ink-2);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:16px}
+.stars{color:#f2b13b;letter-spacing:3px;font-size:1.1rem}
+.review p{color:#dfe4ea;flex:1}
+.who{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--copper);display:grid;place-items:center;font-weight:700}
+.who small{display:block;color:#9aa5b1}
+.reviews-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}}
+
+/* ---------- Service area ---------- */
+.area{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.zips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.zip{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.zip b{font-family:Archivo;font-size:1rem;margin-right:6px}
+.checker{background:var(--paper);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.checker h3{font-size:1.3rem;margin-bottom:6px}
+.checker p{color:var(--muted);margin-bottom:18px}
+.checker form{display:flex;gap:10px}
+.checker input{flex:1;padding:14px 16px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:1.05rem}
+.checker .result{margin-top:16px;font-weight:600;min-height:24px}
+.result.ok{color:var(--sage)}.result.no{color:var(--copper-dk)}
+.map-box{margin-top:20px;border-radius:12px;overflow:hidden;border:1px solid var(--line);height:340px}
+.zip{cursor:pointer;transition:.15s}.zip:hover,.zip.on{border-color:var(--copper);background:#fff4ec}
+.leaflet-container{font-family:Inter,sans-serif}
+.leaflet-tooltip.zlabel{background:none;border:0;box-shadow:none;font-weight:800;font-family:Archivo;color:#16202b;font-size:.8rem}
+.leaflet-tooltip.zlabel::before{display:none}
+.map-box iframe{width:100%;height:100%;border:0}
+@media (max-width:900px){.area{grid-template-columns:1fr}}
+
+/* ---------- Estimate form ---------- */
+.estimate-bg{background:var(--paper)}
+.estimate{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.est-info ul{list-style:none;display:grid;gap:18px;margin-top:28px}
+.est-info li{display:flex;gap:14px}
+.est-info li svg{color:var(--copper);margin-top:3px}
+.contact-card{margin-top:34px;padding:24px;border-radius:var(--radius);background:var(--cream)}
+.contact-card a{display:flex;align-items:center;gap:10px;font-weight:600;padding:6px 0}
+.contact-card a:hover{color:var(--copper)}
+form.est{background:var(--cream);border-radius:18px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:600;font-size:.9rem}
+.f label span{color:var(--copper)}
+.f input,.f select,.f textarea{padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--copper);border-color:transparent}
+.f textarea{min-height:150px;resize:vertical}
+.drop{border:2px dashed #cfc4b2;border-radius:12px;padding:28px;text-align:center;background:#fff;cursor:pointer;transition:.2s}
+.drop:hover,.drop.drag{border-color:var(--copper);background:#fff8f3}
+.drop svg{width:38px;height:38px;color:var(--copper);margin:0 auto 8px}
+.drop small{color:var(--muted)}
+.drop input{display:none}
+.previews{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.previews img{aspect-ratio:1;object-fit:cover;border-radius:8px}
+.form-note{font-size:.82rem;color:var(--muted);grid-column:1/-1}
+form.est .btn{grid-column:1/-1}
+@media (max-width:900px){.estimate{grid-template-columns:1fr}}
+@media (max-width:560px){form.est{grid-template-columns:1fr;padding:24px}}
+
+/* ---------- Payments ---------- */
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pay{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:12px}
+.pay.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pay.main p,.pay.main li{color:#c9d1da}
+.pay h3{font-size:1.3rem}
+.pay p{color:var(--muted);font-size:.95rem}
+.pay .amt{font-family:Archivo;font-weight:900;font-size:2.2rem;color:var(--copper)}
+.pay ul{list-style:none;display:grid;gap:8px;font-size:.92rem;color:var(--muted);flex:1;align-content:start}
+.pay li{display:flex;gap:8px}
+.pay li svg{color:var(--copper);width:18px;height:18px;margin-top:2px}
+.pay .btn{margin-top:8px}
+.alt-pay{display:grid;gap:10px}
+.alt-pay div{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--cream);border-radius:10px;font-size:.92rem}
+.alt-pay b{font-weight:600}
+.pay-methods{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.85rem;align-items:center}
+.pay-methods span.m{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px;font-weight:600;color:var(--ink)}
+@media (max-width:900px){.pay-grid{grid-template-columns:1fr}}
+
+.alt-pay.dark div{background:var(--ink-2);color:#fff}
+.copy{cursor:pointer;border-bottom:1px dashed currentColor}
+.copy:hover{color:var(--copper)}
+.form-status{grid-column:1/-1;font-weight:600;min-height:0}
+.form-status.ok{color:var(--sage);background:#eef3ec;padding:14px;border-radius:10px}
+.form-status.err{color:#b23a1d;background:#fbece6;padding:14px;border-radius:10px}
+.form-status.busy{color:var(--muted)}
+/* ---------- CTA band + footer ---------- */
+.band{background:var(--copper);color:#fff;text-align:center;padding:70px 0}
+.band h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:12px}
+.band p{opacity:.9;margin-bottom:26px}
+.band .btn-dark{margin:0 6px}
+footer{background:var(--ink);color:#aeb8c3;padding:60px 0 28px;font-size:.93rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+footer h4{color:#fff;margin-bottom:14px;font-size:1rem}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:14px}
+.legal{border-top:1px solid var(--ink-2);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem}
+@media (max-width:860px){.foot{grid-template-columns:1fr 1fr}}
+
+/* responsive safety: let grid/flex children shrink */
+.area>*,.estimate>*,.hero .wrap>*,.calc>*,.pay-grid>*{min-width:0}
+form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.f input,.f select,.f textarea{width:100%;min-width:0;max-width:100%}
+.checker form input{min-width:0;width:100%}
+.zips .zip{flex:0 1 auto}
+@media (max-width:560px){form.est{grid-template-columns:minmax(0,1fr)}.checker form{flex-direction:column}.checker form .btn{width:100%}.section{padding:64px 0}.hero h1{font-size:2.4rem}.calc-opts,.calc-total{padding:22px}.calc-total .big{font-size:2.8rem}.pcat{padding:18px}.prow{gap:10px}.prow .p{white-space:normal;text-align:right;max-width:45%}}
+@media (min-width:561px) and (max-width:1100px){.estimate{grid-template-columns:1fr}.est-info ul{grid-template-columns:1fr 1fr}}
+.alt-pay div{flex-wrap:wrap}.copy{word-break:break-all}
+@media (max-width:480px){.foot{grid-template-columns:1fr}.legal{flex-direction:column}.topbar{font-size:.8rem}}
+/* sticky mobile call bar */
+.mobile-bar{display:none}
+@media (max-width:600px){
+  .topbar .wrap>span:first-child{display:none}
+  .topbar .wrap{justify-content:center}
+  .logo small{display:none}
+  .nav-cta .btn{padding:10px 14px;white-space:nowrap}
+}
+@media (max-width:700px){
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
+  .mobile-bar a{padding:16px;text-align:center;font-weight:700;color:#fff}
+  .mobile-bar a:first-child{background:var(--ink)}
+  .mobile-bar a:last-child{background:var(--copper)}
+  body{padding-bottom:56px}
+}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body>
+<!-- Page loader: appears only if loading takes longer than ~0.35s -->
+<div id="vr-loader" role="status" aria-live="polite" aria-label="Loading vrCraft">
+  <div class="vrl-box">
+    <div class="vrl-word">vr<b>Craft</b></div>
+    <div class="vrl-level" aria-hidden="true"><div class="vrl-vial"><span class="vrl-bubble"></span></div></div>
+    <div class="vrl-tag">Leveling things up…</div>
+  </div>
+</div>
+<noscript><style>#vr-loader{display:none}</style></noscript>
+<script>
+(function(){
+  var l=document.getElementById('vr-loader');
+  function hide(){ if(!l||l.classList.contains('done')) return; l.classList.add('done'); setTimeout(function(){ l.remove(); },600); }
+  if(document.readyState==='complete') hide(); else window.addEventListener('load', hide);
+  setTimeout(hide, 8000); // safety: never block the page longer than 8s
+})();
+</script>
+
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-roller" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="16" height="6" rx="1.5"/><path d="M18 6h3v6h-9v3"/><rect x="10" y="15" width="4" height="7" rx="1"/></symbol>
+  <symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v19M3 22h18"/><circle cx="15" cy="12" r="1"/></symbol>
+  <symbol id="i-fence" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l2-3 2 3v15M10 21V6l2-3 2 3v15M16 21V6l2-3 2 3v15M2 10h20M2 16h20"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+</svg>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <span>Serving Cedar Park, Leander, Round Rock, Georgetown &amp; Pflugerville</span>
+    <span><span data-s="hours">Mon–Sat 8am–6pm</span> · <a href="#" data-tel><span data-s="phone">(512) 000-0000</span></a></span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 100 100" style="width:30px;height:30px" aria-hidden="true"><text x="50" y="54" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="40" fill="#ffffff">VR</text><rect x="14" y="66" width="72" height="18" rx="9" fill="#f7f3ec"></rect><rect x="36" y="69.5" width="28" height="11" rx="5.5" fill="#16202b"></rect><circle cx="50" cy="75" r="4" fill="#d9662b"></circle></svg></span>
+      <span>vr<b>Craft</b><small>Handyman · Cedar Park TX</small></span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#prices">Prices</a>
+      <a href="#about">About</a>
+      <a href="#work">Our Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service Area</a>
+      <a href="#pay">Pay Online</a>
+      <a href="#faq">FAQ</a>
+      <a href="#estimate">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="phone-link" href="#" data-tel style="font-weight:600"><span data-s="phone">(512) 000-0000</span></a>
+      <a href="#estimate" class="btn btn-primary">Free Estimate</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Cedar Park · Leander · Round Rock</span>
+      <h1>Your home's to-do list, <em>done right.</em></h1>
+      <p class="lead">Repairs, installs and small home projects handled by a local craftsman with an engineering background. Snap a few photos, send them over, and get a clear estimate — no guesswork.</p>
+      <div class="hero-actions">
+        <a href="#estimate" class="btn btn-primary"><svg class="i"><use href="#i-camera"/></svg>Get a Photo Estimate</a>
+        <a href="#" data-tel class="btn btn-ghost"><svg class="i"><use href="#i-phone"/></svg>Call <span data-s="phone">(512) 000-0000</span></a>
+      </div>
+      <div class="hero-badges">
+        <span><svg class="i"><use href="#i-check"/></svg>Fully insured</span>
+        <span><svg class="i"><use href="#i-check"/></svg>Free estimates</span>
+        <span><svg class="i"><use href="#i-check"/></svg>Upfront pricing</span>
+        <span><svg class="i"><use href="#i-check"/></svg>Clean job sites</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Estimate in 3 easy steps</h3>
+      <p>Most estimates go out within one business day.</p>
+      <ul class="steps-mini">
+        <li><span class="n">1</span><div><b>Take photos</b><small>A close-up plus 1–2 wide shots from different angles, so we can see how high the work is (floor, ceiling, stairs, 2nd story).</small></div></li>
+        <li><span class="n">2</span><div><b>Describe the job &amp; conditions</b><small>What needs doing, the working height, and anything unusual — tight space, hot attic, outdoor, pets, gated access.</small></div></li>
+        <li><span class="n">3</span><div><b>Get your quote</b><small>We email a price and available dates.</small></div></li>
+      </ul>
+      <a href="#estimate" class="btn btn-primary">Start My Estimate</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="strip">
+  <div class="wrap">
+    <div><svg class="i"><use href="#i-pin"/></svg>Local to Cedar Park</div>
+    <div><svg class="i"><use href="#i-check"/></svg><span><span data-s="guarantee_days">30</span>-day workmanship guarantee</span></div>
+    <div><svg class="i"><use href="#i-camera"/></svg>Estimates from photos</div>
+    <div><svg class="i"><use href="#i-shield"/></svg>Fully insured</div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Handyman services for every room</h2>
+      <p>From one quick fix to a full punch list — book a few hours and we'll knock out as much as possible in one visit.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-wall"/></svg></div><h3>Drywall Repair</h3><p>Holes, cracks, water damage patches, texture matching and touch-up paint.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-roller"/></svg></div><h3>Interior Painting</h3><p>Accent walls, rooms, trim, doors and cabinets with clean, sharp lines.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-tv"/></svg></div><h3>TV &amp; Wall Mounting</h3><p>TVs, shelves, mirrors, art, curtain rods — level and secure into studs.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-door"/></svg></div><h3>Doors &amp; Trim</h3><p>Sticking doors, new hardware, baseboards, casing and crown molding.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-fence"/></svg></div><h3>Fence &amp; Deck Repair</h3><p>Pickets, rails, posts, deck boards and railings, gates, staining and pressure washing.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-box"/></svg></div><h3>Furniture Assembly</h3><p>Beds, desks, dressers, playsets and storage systems put together right.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-bulb"/></svg></div><h3>Fixture Swaps</h3><p>Light fixtures, ceiling fans, faucets and bathroom accessories replaced.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-wrench"/></svg></div><h3>General Repairs</h3><p>Caulking, grout touch-ups, weatherstripping, small tile repairs and more.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-pin"/></svg></div><h3>Mailboxes &amp; Exterior</h3><p>Mailbox posts, house numbers, gutters, holiday lights, screens and weatherstripping.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-image"/></svg></div><h3>Decor &amp; Accent Walls</h3><p>Gallery walls, board &amp; batten, shiplap, peel &amp; stick tile and wallpaper.</p></div>
+      <div class="svc reveal"><div class="ico"><svg><use href="#i-shield"/></svg></div><h3>Smart Home &amp; Safety</h3><p>Video doorbells, smart locks and thermostats, grab bars, baby gates.</p></div>
+      <div class="svc soon reveal"><span class="tag">Coming soon</span><div class="ico"><svg style="color:#d9662b"><use href="#i-home"/></svg></div><h3>Remodeling</h3><p>Bathroom and kitchen updates, flooring and bigger renovation projects.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICES ============
+     Prices come from the "Prices" tab of your Google Sheet (admin panel).
+     The list below in DEFAULTS (bottom <script>) is only a fallback.
+================================================== -->
+<section class="section prices-bg" id="prices">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Prices</span>
+      <h2>Upfront prices — no surprises</h2>
+      <p>Typical starting prices for common jobs. Send photos for an exact quote — most jobs land right on these numbers.</p>
+    </div>
+
+    <div class="calc reveal" id="tvCalc">
+      <div class="calc-opts">
+        <h3>Instant TV mounting quote</h3>
+        <p>Pick your options — the price updates instantly.</p>
+        <div id="calcGroups"></div>
+      </div>
+      <div class="calc-total">
+        <small>Your estimate</small>
+        <div class="big" id="calcTotal">$0</div>
+        <ul id="calcLines"></ul>
+        <p>Labor only. TV mount supplied by you (or ask us to bring one). Final price confirmed after photos.</p>
+        <a href="#estimate" class="btn btn-primary" id="calcBook">Book this TV mount</a>
+      </div>
+    </div>
+
+    <div class="min-note reveal"><b id="minCharge">$120</b><span id="minText">minimum service call — includes the first 2 hours of labor. Bundle small jobs into one visit and save.</span></div>
+    <div class="min-note reveal" style="background:#fff4ec;color:var(--ink);border:1px solid #f1cdb5"><b>🚛</b><span style="color:var(--ink)"><strong>Haul-away is not included.</strong> Old materials and job debris (old cabinets, flooring, fencing, etc.) are bagged and left on site. Need it gone? We can haul small loads or arrange a junk-removal service or dumpster for an additional fee based on volume — just ask in your estimate.</span></div>
+    <div class="plist" id="priceList"></div>
+    <p class="fine">vrCraft is fully insured. We take on handyman work that does not require a state trade license; for licensed electrical, plumbing or HVAC work we're happy to refer you to a licensed pro.</p>
+    <p class="fine" id="priceFine">Prices are starting estimates for labor in our service area. Materials are extra unless noted. Final price is confirmed in writing before work starts.</p>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple from first photo to final walkthrough</h2>
+    </div>
+    <div class="process">
+      <div class="reveal"><h3>Send photos</h3><p>Text us photos or use the estimate form — we're often on a job and can't pick up the phone, and a text with photos is the fastest way to get a price.</p></div>
+      <div class="reveal"><h3>Get a clear quote</h3><p>You get a written price and what's included — no surprise add-ons.</p></div>
+      <div class="reveal"><h3>We do the work</h3><p>We show up on time, protect your floors and clean up before we leave.</p></div>
+      <div class="reveal"><h3>Walkthrough &amp; follow-up</h3><p>We check the work together before you pay, then follow up a few days later. Something not right within <span data-s="guarantee_days">30</span> days? We come back and fix it free.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============
+     Photo: put your photo at images/vova.jpg (square, ~600×600).
+================================================== -->
+<section class="section about-bg" id="about">
+  <div class="wrap about">
+    <div class="about-photo reveal">
+      <img src="images/vova.webp" width="800" height="800" loading="lazy" alt="Vova, owner of vrCraft, in his workshop" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'about-ph',textContent:'V'}))">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2 class="about-h">A small family business. <em>Real people, local work.</em></h2>
+      <p>Hi, I'm Vova — the owner of vrCraft. It's a family business: my wife handles scheduling and your questions, and I do the work myself. We live in Cedar Park and work across Leander, Round Rock, Georgetown and Pflugerville.</p>
+      <p>I hold two master's degrees in construction engineering, and I've spent 13 years in IT as a quality-assurance engineer — a job that's all about checking every detail. I bring both to your home: measure twice, use the right anchors and materials, test the result, and leave work that lasts.</p>
+      <ul class="about-list">
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Family-run, not a call center</b> — the same small team from your first message to the final walkthrough, and you always know who's coming to your home.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Engineer's eye</b> — 2 master's degrees in construction engineering: careful planning, clean details, honest advice on what's worth fixing.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Quality-control habits</b> — 13 years of testing things for a living: nothing is "done" until it's checked.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Fully insured</b> with a <span data-s="guarantee_days">30</span>-day workmanship guarantee.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Languages:</b> English, Ukrainian, Polish, Russian.</span></li>
+      </ul>
+      <a href="#estimate" class="btn btn-primary" style="margin-top:22px">Tell me about your project</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============
+     Photos are listed in GALLERY at the bottom <script>.
+     Put files into the "images" folder. Use before + after for a slider, or just one photo.
+================================================== -->
+<section class="section gallery-bg" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our work</span>
+      <h2>Recent projects around Cedar Park</h2>
+      <p>A few jobs we're proud of. Tap a photo to see it larger.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox"><button aria-label="Close">&times;</button><img alt=""></div>
+
+<!-- ============ REVIEWS ============ (managed in admin.html → Reviews) -->
+<section class="section reviews-bg" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reviews</span>
+      <h2>What neighbors say</h2>
+      <p>Your feedback helps other Cedar Park families find a handyman they can trust.</p>
+    </div>
+    <div class="reviews" id="reviewList"></div>
+    <div class="reviews-cta">
+      <a href="#" id="revLeave" target="_blank" rel="noopener" class="btn btn-primary"><svg class="i"><use href="#i-star"/></svg>Leave us a Google review</a>
+      <a href="#" id="revAll" target="_blank" rel="noopener" class="btn btn-ghost">See all reviews</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREA ============
+     EDIT ZIP CODES: change the ZIPS list in the <script> at the bottom.
+     The chips below are generated from that list automatically.
+================================================== -->
+<section class="section" id="area">
+  <div class="wrap area">
+    <div class="reveal">
+      <span class="eyebrow">Service area</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:12px 0 14px">Based in Cedar Park, serving the neighbors around it</h2>
+      <p style="color:var(--muted)">We keep our service area tight so we can show up on time. Don't see your ZIP? Ask anyway — we take bigger jobs a bit farther out.</p>
+      <div class="zips" id="zipChips"></div>
+    </div>
+    <div class="checker reveal">
+      <h3>Do we serve your address?</h3>
+      <p>Type your street address (or just a ZIP code) and we'll show it on the map.</p>
+      <form id="zipForm">
+        <input id="zipInput" autocomplete="street-address" placeholder="e.g. 1890 Ranch Shopping Ctr, Cedar Park" aria-label="Address or ZIP code">
+        <button class="btn btn-dark" type="submit" id="zipBtn">Check</button>
+      </form>
+      <div class="result" id="zipResult"></div>
+      <div class="map-box"><div id="map" style="width:100%;height:100%"></div></div>
+      <small style="color:var(--muted);display:block;margin-top:8px">Shaded area = where we work. Tap a ZIP on the left to find it on the map.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESTIMATE FORM ============
+     Requests go to YOUR Google Sheet (new row per client), photos are saved to Google Drive,
+     and you get an email with the photos attached. Setup: see SETUP.md + Code.gs.
+     Paste your Apps Script Web App URL into CONFIG.sheetUrl at the bottom <script>.
+================================================== -->
+<section class="section estimate-bg" id="estimate">
+  <div class="wrap estimate">
+    <div class="est-info reveal">
+      <span class="eyebrow">Free estimate</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:12px 0 14px">Send photos, get a price</h2>
+      <p style="color:var(--muted)">Tell us what needs fixing and attach a few photos. We'll reply by email or text with an estimate and the next open dates.</p>
+      <ul>
+        <li><svg class="i"><use href="#i-check"/></svg><div><b>Reply within 1 business day</b><br><small style="color:var(--muted)">Usually the same day.</small></div></li>
+        <li><svg class="i"><use href="#i-check"/></svg><div><b>No obligation</b><br><small style="color:var(--muted)">The estimate is free — book only if it works for you.</small></div></li>
+        <li><svg class="i"><use href="#i-check"/></svg><div><b>Photos save you time</b><br><small style="color:var(--muted)">Most jobs can be priced without a site visit. Add a close-up and a wide shot that shows the height and surroundings.</small></div></li>
+        <li><svg class="i"><use href="#i-shield"/></svg><div><b>Fully insured</b><br><small style="color:var(--muted)">Your home is protected while we work. Proof of insurance available on request.</small></div></li>
+      </ul>
+      <div class="contact-card">
+        <b style="display:block;margin-bottom:8px">Text us — it's the fastest way</b><small style="display:block;color:var(--muted);margin-bottom:10px">We're often on a job and can't pick up the phone. Text or MMS us photos of the project and we'll reply with a price as soon as we're free.</small>
+        <a href="#" data-tel><svg class="i"><use href="#i-phone"/></svg><span data-s="phone">(512) 000-0000</span></a>
+        <a href="#" data-mail><svg class="i"><use href="#i-mail"/></svg><span data-s="email">YOUR_EMAIL@example.com</span></a>
+        <a><svg class="i"><use href="#i-clock"/></svg><span data-s="hours">Mon–Sat 8am–6pm</span></a>
+      </div>
+    </div>
+
+    <form class="est reveal" id="estForm" novalidate>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="f"><label>Full name <span>*</span></label><input name="Name" required></div>
+      <div class="f"><label>Phone <span>*</span></label><input name="Phone" type="tel" required></div>
+      <div class="f"><label>Email <span>*</span></label><input name="email" type="email" required></div>
+      <div class="f"><label>ZIP code <span>*</span></label><input name="ZIP" inputmode="numeric" maxlength="5" required></div>
+      <div class="f full"><label>Type of work</label>
+        <select name="Service">
+          <option>Drywall repair</option><option>Painting</option><option>TV / wall mounting</option>
+          <option>Doors &amp; trim</option><option>Fence / deck repair</option><option>Furniture assembly</option>
+          <option>Fixture swap</option><option>Several small jobs (punch list)</option><option>Remodeling / bigger project</option><option>Other</option>
+        </select>
+      </div>
+      <div class="f full"><label>Describe the job <span>*</span></label><textarea name="Details" required placeholder="What needs to be done? Rough size and materials.&#10;Work conditions: how high is it (ladder / ceiling / 2nd story / roof)? Indoors or outside? Tight space, hot attic, noise limits (HOA, working from home), pets, gate code, parking — anything we should know."></textarea></div>
+      <div class="f full">
+        <label>Photos (up to 5)</label>
+        <label class="drop" id="drop">
+          <svg><use href="#i-camera"/></svg>
+          <div><b>Tap to add photos</b> or drag them here</div>
+          <small>JPG / PNG / HEIC · up to 5 photos · include one wide shot that shows the height</small>
+          <input type="file" id="photos" accept="image/*" multiple>
+        </label>
+        <div class="previews" id="previews"></div>
+      </div>
+      <div class="f"><label>When do you need it?</label>
+        <select name="Timing"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>Flexible</option></select>
+      </div>
+      <div class="f"><label>How high is the work?</label>
+        <select name="Work_height"><option>Floor / within reach</option><option>Step ladder (up to 8 ft)</option><option>Tall ladder (8–12 ft, high ceiling)</option><option>Over 12 ft / stairwell / 2nd story outside</option><option>Roof or attic</option><option>Not sure — see photos</option></select>
+      </div>
+      <div class="f"><label>Need old materials hauled away?</label>
+        <select name="Haul_away"><option>No</option><option>Yes — small load</option><option>Yes — large (old kitchen, demo, etc.)</option><option>Not sure</option></select>
+      </div>
+      <div class="f"><label>Best way to reach you</label>
+        <select name="Contact_by"><option>Text</option><option>Phone call</option><option>Email</option></select>
+      </div>
+      <button class="btn btn-primary" type="submit" id="sendBtn"><svg class="i"><use href="#i-mail"/></svg>Send My Estimate Request</button>
+      <div class="form-status" id="formStatus"></div>
+      <p class="form-note">We only use your info to reply to this request. No spam, ever.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PAYMENTS ============
+     Fill in YOUR Zelle / Venmo details in the PAY config at the bottom <script>.
+     Apple Pay / Google Pay need a free Stripe or Square "Payment Link" — paste it into PAY.applePayLink.
+================================================== -->
+<section class="section" id="pay">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Payments</span>
+      <h2>Easy ways to pay</h2>
+      <p>Reserve your date with a deposit through Zelle or Venmo. Pay the balance when the job is done — by Apple Pay, Google Pay, Zelle, Venmo, cash or check.</p>
+    </div>
+    <div class="pay-grid">
+      <div class="pay main reveal">
+        <h3>Reserve with a deposit</h3>
+        <div class="amt" id="depAmt">$50</div>
+        <p>Send by Zelle or Venmo to lock in your date. Please add your <b style="color:#fff">name + job address</b> in the memo.</p>
+        <div class="alt-pay dark">
+          <div><b>Zelle</b><span class="copy" data-copy="zelle"></span></div>
+          <div><b>Venmo</b><span class="copy" data-copy="venmo"></span></div>
+        </div>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg>Credited in full to your final bill</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Needed only for bigger jobs (we'll tell you in the estimate)</li>
+        </ul>
+        <a id="venmoBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Pay Deposit with Venmo</a>
+      </div>
+      <div class="pay reveal">
+        <h3>Apple Pay / Google Pay</h3>
+        <p>Job finished? Pay the amount from your invoice right from your phone.</p>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg>One tap with Face ID / fingerprint</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Cards accepted too</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Email receipt sent automatically</li>
+        </ul>
+        <a id="walletBtn" href="#" target="_blank" rel="noopener" class="btn btn-dark">Pay Now</a>
+      </div>
+      <div class="pay reveal">
+        <h3>Cash or check</h3>
+        <p>Prefer to pay in person? Pay on completion after the final walkthrough.</p>
+        <ul>
+          <li><svg class="i"><use href="#i-check"/></svg>Checks payable to <b id="checkName">vrCraft</b></li>
+          <li><svg class="i"><use href="#i-check"/></svg>Receipt provided on request</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Zelle / Venmo also fine for the balance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pay-methods reveal">We accept:
+      <span class="m">Apple Pay</span><span class="m">Google Pay</span><span class="m">Zelle</span><span class="m">Venmo</span><span class="m">Cash</span><span class="m">Check</span>
+    </div>
+    <p class="reveal" id="depPolicy" style="margin-top:14px;font-size:.84rem;color:var(--muted)"></p>
+  </div>
+</section>
+
+<!-- ============ FAQ / POLICIES ============ -->
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Good to know</span>
+      <h2>Policies &amp; FAQ</h2>
+      <p>Simple rules so there are no surprises — for you or for us.</p>
+      <div class="referral reveal" id="referralBox">
+        <b>🤝 Refer a neighbor</b>
+        <span>When someone you refer books a job, you each get <strong data-s="referral_amount">$25</strong> off. Just ask them to mention your name.</span>
+      </div>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Is your work guaranteed?</summary><p>Yes. Every job comes with a <span data-s="guarantee_days">30</span>-day workmanship guarantee. If something we did isn't right, we come back and fix it at no charge. (Materials and products follow their manufacturer's warranty.)</p></details>
+      <details><summary>Are you insured?</summary><p>Yes, vrCraft is fully insured. A certificate of insurance is available on request — handy for HOAs and property managers.</p></details>
+      <details><summary>How does the deposit work?</summary><p>We ask for a <span data-s="deposit">$50</span> deposit by Zelle or Venmo to reserve your date — for any job, big or small. It's credited in full to your final invoice.</p></details>
+      <details><summary>What if I need to cancel or reschedule?</summary><p>No problem — just give us at least <span data-s="cancel_notice">24 hours</span> notice. Same-day cancellations or no-access on arrival may be charged a <span data-s="cancel_fee">$50</span> trip fee.</p></details>
+      <details><summary>Do you haul away old materials?</summary><p>Not by default. Old materials and debris are bagged and left on site. If you want them gone, we can haul small loads or arrange junk removal or a dumpster for an extra fee based on volume.</p></details>
+      <details><summary>Do you do electrical, plumbing or HVAC?</summary><p>We take on handyman work that doesn't require a state trade license. For licensed electrical, plumbing or HVAC work we'll gladly refer you to a licensed pro we trust.</p></details>
+      <details><summary>Do you work on ladders and high ceilings?</summary><p>Yes, within safe limits. Tell us the working height in your request (or include a wide photo) so we bring the right ladder. Very high or hard-to-reach work may carry an extra charge or need a site visit first.</p></details>
+      <details><summary>Do I need to be home?</summary><p>Someone 18+ should be home at the start and at the end for the walkthrough. Please secure pets and clear the work area if you can — it saves you money on hourly jobs.</p></details>
+      <details><summary>Do you buy materials?</summary><p>We can. Materials are billed at cost plus a small pickup fee, with receipts. You're also welcome to buy them yourself — we'll send you a list.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="band">
+  <div class="wrap">
+    <h2>Got a list of small jobs piling up?</h2>
+    <p>Book a few hours and we'll get through it in one visit.</p>
+    <a href="#estimate" class="btn btn-dark">Get a Free Estimate</a>
+    <a href="#" data-tel class="btn btn-ghost">Call <span data-s="phone">(512) 000-0000</span></a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo"><span class="logo-mark" style="background:#243243"><svg viewBox="0 0 100 100" style="width:30px;height:30px" aria-hidden="true"><text x="50" y="54" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="40" fill="#ffffff">VR</text><rect x="14" y="66" width="72" height="18" rx="9" fill="#f7f3ec"></rect><rect x="36" y="69.5" width="28" height="11" rx="5.5" fill="#16202b"></rect><circle cx="50" cy="75" r="4" fill="#d9662b"></circle></svg></span><span>vr<b>Craft</b></span></div>
+        <p>Handyman services in Cedar Park, TX and nearby communities. Fully insured. Repairs today — remodeling and construction tomorrow.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#services">Drywall</a></li><li><a href="#services">Painting</a></li><li><a href="#services">Mounting</a></li><li><a href="#services">Carpentry</a></li><li><a href="#services">Outdoor repairs</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#work">Our work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#area">Service area</a></li><li><a href="#estimate">Free estimate</a></li><li><a href="#pay">Pay online</a></li><li><a href="#faq">Policies &amp; FAQ</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#" data-tel><span data-s="phone">(512) 000-0000</span></a></li><li><a href="#" data-mail><span data-s="email">YOUR_EMAIL@example.com</span></a></li><li>Cedar Park, TX</li><li><span data-s="hours">Mon–Sat 8am–6pm</span></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> vrCraft Handyman. All rights reserved.</span><span>Cedar Park · Leander · Round Rock · Georgetown · Pflugerville</span></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="#" data-tel>📞 Call</a>
+  <a href="#estimate">📷 Free Estimate</a>
+</div>
+
+<script>
+/* =====================================================
+   SETTINGS
+   sheetUrl = your Apps Script Web App URL. When it is set, the page loads
+   contacts, prices and ZIP codes LIVE from your Google Sheet (admin panel).
+   DEFAULTS below are used until then / if the sheet can't be reached.
+   ===================================================== */
+const CONFIG = {
+  sheetUrl: "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE"
+};
+
+const DEFAULTS = {
+  settings: {
+    phone: "(512) 744-7003",
+    email: "YOUR_EMAIL@example.com",
+    hours: "Mon–Sat 8am–6pm",
+    zelle: "YOUR_ZELLE_PHONE_OR_EMAIL",
+    venmo: "your-venmo-username",
+    deposit: "$50",
+    check_name: "vrCraft",
+    apple_pay_link: "",
+    deposit_policy: "A $50 deposit books your date — for any job, big or small — and is credited in full toward your final invoice.",
+    min_charge: "$120",
+    min_charge_text: "minimum service call — includes the first 2 hours of labor. Bundle small jobs into one visit and save.",
+    google_review_link: "",
+    google_reviews_page: "",
+    guarantee_days: "30",
+    cancel_notice: "24 hours",
+    cancel_fee: "$50",
+    referral_amount: "$25",
+    price_note: "Prices are starting estimates for labor in our service area. Materials are extra unless noted. Final price is confirmed in writing before work starts."
+  },
+  zips: [
+    ["78613","Cedar Park"], ["78641","Leander"],
+    ["78664","Round Rock"], ["78665","Round Rock"], ["78681","Round Rock"],
+    ["78626","Georgetown"], ["78628","Georgetown"], ["78660","Pflugerville"]
+  ],
+  reviews: [],   // [Name, Area, Service, Stars, Text] — managed in admin.html
+  // [Category, Item, Price, Note, Calc]   Calc: base | Size | Wall | Mount | Cables | Extra (TV calculator only)
+  prices: [
+    ["TV Mounting","TV mounting — standard","from $99","Your mount · drywall · TV up to 64\" · wires visible","base"],
+    ["TV Mounting","TV up to 64\"","included","","Size"],
+    ["TV Mounting","TV 65\"–85\"","+$30","","Size"],
+    ["TV Mounting","TV 86\" and larger","+$70","2-person lift","Size"],
+    ["TV Mounting","Drywall / wood studs","included","","Wall"],
+    ["TV Mounting","Tile, brick or stone wall","+$60","special anchors & drill bits","Wall"],
+    ["TV Mounting","Above fireplace","+$50","","Wall"],
+    ["TV Mounting","Fixed or tilting mount","included","","Mount"],
+    ["TV Mounting","Full-motion (swivel) mount","+$30","","Mount"],
+    ["TV Mounting","Wires visible","included","","Cables"],
+    ["TV Mounting","Wires in a cord cover (paintable channel)","+$40","","Cables"],
+    ["TV Mounting","Wires hidden inside the wall","+$129","in-wall power kit included","Cables"],
+    ["TV Mounting","Soundbar mounting","+$40","","Extra"],
+    ["TV Mounting","Remove old TV mount","+$25","holes patched","Extra"],
+    ["TV Mounting","Floating shelf for devices","+$45","","Extra"],
+    ["Drywall Repair", "Small patch (up to 6\")", "from $129", "texture matched", ""],
+    ["Drywall Repair", "Medium patch (up to 16\")", "from $189", "texture matched", ""],
+    ["Drywall Repair", "Large patch (up to 36\")", "from $289", "texture matched", ""],
+    ["Drywall Repair", "Ceiling patch", "+$40", "per patch", ""],
+    ["Drywall Repair", "Paint over the patch", "+$40", "your paint", ""],
+    ["Drywall Repair", "Nail pops & small cracks", "from $99", "up to 5 spots", ""],
+    ["Ceiling Fans & Lights", "Replace light or fan with a ceiling fan", "from $129", "existing fan-rated box · assembly included", ""],
+    ["Ceiling Fans & Lights", "High ceiling (over 10 ft)", "+$50", "", ""],
+    ["Ceiling Fans & Lights", "Light fixture swap", "from $89", "", ""],
+    ["Ceiling Fans & Lights", "Video doorbell install", "from $89", "on existing doorbell wiring", ""],
+    ["Ceiling Fans & Lights", "Smart thermostat install", "from $99", "replaces existing thermostat", ""],
+    ["Peel & Stick Tile", "Peel & stick backsplash", "from $9 / sq ft", "minimum $199", ""],
+    ["Peel & Stick Tile", "Peel & stick vinyl floor tiles", "from $3 / sq ft", "minimum $249", ""],
+    ["Peel & Stick Tile", "Peel & stick wallpaper (accent wall)", "from $3 / sq ft", "minimum $199", ""],
+    ["Fence & Deck", "Fence picket replacement", "from $12 / picket", "service minimum applies", ""],
+    ["Fence & Deck", "Fence rail (2×4) replacement", "from $45 / rail", "", ""],
+    ["Fence & Deck", "Fence post replacement", "from $149 / post", "set in concrete", ""],
+    ["Fence & Deck", "Gate repair / re-hang / new latch", "from $119", "", ""],
+    ["Fence & Deck", "Deck board replacement", "from $15 / board", "boards up to 12 ft", ""],
+    ["Fence & Deck", "Deck or stair railing repair", "from $129", "", ""],
+    ["Fence & Deck", "Deck / fence staining & sealing", "from $1.25 / sq ft", "minimum $299", ""],
+    ["Fence & Deck", "Pressure washing (deck, patio, fence)", "from $149", "", ""],
+    ["Mailboxes & Exterior", "Mailbox install with new post", "from $149", "post set in concrete · mailbox by you", ""],
+    ["Mailboxes & Exterior", "Replace mailbox on existing post", "from $69", "", ""],
+    ["Mailboxes & Exterior", "House numbers install", "from $49", "", ""],
+    ["Mailboxes & Exterior", "Gutter cleaning (1-story home)", "from $129", "", ""],
+    ["Mailboxes & Exterior", "Holiday lights hanging", "from $199", "your lights · take-down from $99", ""],
+    ["Mailboxes & Exterior", "Door weatherstripping / sweep", "from $59", "per door", ""],
+    ["Mailboxes & Exterior", "Window screen repair / rescreen", "from $35 / screen", "", ""],
+    ["Hanging & Decor", "Shelf, mirror or art — first item", "$59", "", ""],
+    ["Hanging & Decor", "Each additional item", "+$20", "same visit", ""],
+    ["Hanging & Decor", "Gallery wall (up to 6 frames)", "from $129", "", ""],
+    ["Hanging & Decor", "Curtain rod or blinds", "$45", "per window", ""],
+    ["Hanging & Decor", "Accent wall — board & batten / shiplap", "from $399", "per wall · materials extra", ""],
+    ["Hanging & Decor", "Closet shelving / organizer install", "from $149", "", ""],
+    ["Kitchen & Bath Touch-ups", "Cabinet knobs & pulls install", "from $3 / piece", "minimum $99", ""],
+    ["Kitchen & Bath Touch-ups", "Adjust or fix cabinet doors", "from $79", "", ""],
+    ["Kitchen & Bath Touch-ups", "Towel bars & bath accessories", "from $69", "up to 3 pieces", ""],
+    ["Kitchen & Bath Touch-ups", "Grab bar install", "from $89", "anchored into studs", ""],
+    ["Kitchen & Bath Touch-ups", "Recaulk tub or shower", "from $149", "", ""],
+    ["Kitchen & Bath Touch-ups", "Recaulk kitchen counter / backsplash", "from $99", "", ""],
+    ["Kitchen & Bath Touch-ups", "Dishwasher installation", "from $139", "built-in, under-counter", ""],
+    ["Kitchen & Bath Touch-ups", "Garbage disposal replacement", "from $109", "", ""],
+    ["Furniture Assembly", "Small item (nightstand, chair)", "from $49", "", ""],
+    ["Furniture Assembly", "Dresser, desk or bed", "from $89", "", ""],
+    ["Furniture Assembly", "IKEA PAX — first section (up to 100 cm wide, 201 cm high)", "from $149", "hinged doors included", ""],
+    ["Furniture Assembly", "PAX — each additional section", "+$110", "", ""],
+    ["Furniture Assembly", "PAX — tall frames (236 cm)", "+$40", "per section", ""],
+    ["Furniture Assembly", "PAX — sliding doors", "+$70", "per pair · two-person job", ""],
+    ["Furniture Assembly", "PAX — drawers & interior organizers", "+$12", "each", ""],
+    ["Furniture Assembly", "Outdoor furniture / grill / playset", "from $99", "playsets quoted by size", ""],
+    ["Furniture Assembly", "Multi-station home gym assembly", "from $199", "two-person crew · quoted from photos", ""],
+    ["Doors & Trim", "Fix a sticking door", "from $79", "", ""],
+    ["Doors & Trim", "Replace handle or deadbolt", "from $49", "per door · hardware by you", ""],
+    ["Doors & Trim", "Smart lock install", "from $79", "", ""],
+    ["Doors & Trim", "Baseboard / trim install", "from $4 / ln ft", "minimum $199", ""],
+    ["Doors & Trim", "Replace interior door (pre-hung)", "from $229", "door by you", ""],
+    ["Safety & Childproofing", "Baby gates install", "from $59", "per gate", ""],
+    ["Safety & Childproofing", "Cabinet locks & furniture anchors", "from $99", "up to 10 pieces", ""],
+    ["Safety & Childproofing", "Smoke / CO detector swap (battery)", "from $29", "per unit", ""],
+    ["Haul-Away & Debris", "Job debris removal", "not offered", "job debris is bagged & left on site — removal is the customer's responsibility", ""],
+    ["Hourly & Visits", "Service call (minimum)", "$120", "includes first 2 hours of labor", ""],
+    ["Hourly & Visits", "Each additional hour", "$65 / hr", "", ""],
+    ["Hourly & Visits", "Half day — 4 hours", "$250", "great for punch lists", ""],
+    ["Hourly & Visits", "Full day — 8 hours", "$499", "", ""],
+    ["Hourly & Visits", "Material pickup", "at cost + $25", "receipts provided", ""],
+    ["Hourly & Visits", "Outside our service area", "+$25", "trip fee", ""],
+    ["Hourly & Visits", "On-site estimate visit", "$65", "credited in full if you book within 30 days · photo estimates are free", ""],
+    ["Hourly & Visits", "Second pair of hands (helper)", "+$60", "covers the first 2 hours · then +$35 / hr", ""]
+  ]
+};
+
+/* ===== GALLERY — add your photos here (files go in the images/ folder) =====
+   { cat:"Drywall", title:"Hole patch", place:"Cedar Park", before:"images/x-before.jpg", after:"images/x-after.jpg" }
+   or a single photo: { cat:"Painting", title:"...", place:"...", img:"images/x.jpg" }                         */
+const GALLERY = [
+  { cat:"Tile & Bath", title:"Bathroom renovation — completed", img:"images/work-01.jpg" },
+  { cat:"Tile & Bath", title:"Bathroom remodel — tub and shower tile, matte black fixtures", img:"images/work-02.jpg" },
+  { cat:"Tile & Bath", title:"Bathroom renovation — vanity, mirror and tile", img:"images/work-03.jpg" },
+  { cat:"Tile & Bath", title:"Tile flooring and interior finish work", img:"images/work-04.jpg" },
+  { cat:"Kitchen", title:"Kitchen — range hood installation", img:"images/work-05.jpg" },
+  { cat:"Tile & Bath", title:"Large-format tile installation", img:"images/work-06.jpg" },
+  { cat:"Tile & Bath", title:"Bathroom waterproofing before tile — done right", img:"images/work-07.jpg" },
+  { cat:"Tile & Bath", title:"Tile work around the tub", img:"images/work-08.jpg" },
+  { cat:"Tile & Bath", title:"Tile detail — clean edges and tight joints", img:"images/work-09.jpg" },
+  { cat:"Tile & Bath", title:"Custom tile work — concealed-frame enclosure", img:"images/work-10.jpg" }
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = t => { const m = String(t).replace(/,/g,'').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
+let ZIPS = DEFAULTS.zips, GALLERY_SHOWN = [];
+
+function applySettings(S) {
+  $$('[data-s]').forEach(el => { if (S[el.dataset.s]) el.textContent = S[el.dataset.s]; });
+  const tel = 'tel:+1' + String(S.phone).replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  $$('[data-tel]').forEach(a => a.href = tel);
+  $$('[data-mail]').forEach(a => a.href = 'mailto:' + S.email);
+  $('.mobile-bar a').href = tel;
+  // payments
+  $('#depAmt').textContent = S.deposit;
+  $('#checkName').textContent = S.check_name;
+  $('#depPolicy').textContent = S.deposit_policy;
+  $('[data-copy="zelle"]').textContent = S.zelle;
+  $('[data-copy="venmo"]').textContent = '@' + String(S.venmo).replace(/^@/,'');
+  $('#venmoBtn').href = 'https://venmo.com/u/' + encodeURIComponent(String(S.venmo).replace(/^@/,''));
+  const w = $('#walletBtn'); w.href = S.apple_pay_link || '#'; w.dataset.off = S.apple_pay_link ? '' : '1';
+  // prices notes
+  $('#referralBox').style.display = S.referral_amount ? '' : 'none';
+  $('#minCharge').textContent = S.min_charge;
+  $('#minText').textContent = S.min_charge_text;
+  $('#priceFine').textContent = S.price_note;
+}
+
+function renderZips(list) {
+  ZIPS = list;
+  $('#zipChips').innerHTML = list.map(([z,c]) => `<div class="zip" data-zip="${esc(z)}"><b>${esc(z)}</b>${esc(c)}</div>`).join('');
+  $$('#zipChips .zip').forEach(el => el.addEventListener('click', () => focusZip(el.dataset.zip)));
+  setTimeout(drawZones);
+}
+
+function renderPrices(rows) {
+  const cats = {};
+  rows.forEach(r => (cats[r[0]] = cats[r[0]] || []).push(r));
+  $('#priceList').innerHTML = Object.entries(cats).map(([cat, items]) => {
+    const list = cat === 'TV Mounting' ? items.filter(r => !/^included$/i.test(r[2])) : items;
+    const open = window.innerWidth > 820 ? ' open' : '';
+    return `<details class="pcat"${open}><summary><h3>${esc(cat)}</h3><span class="cnt">${list.length}</span></summary>${list.map(r =>
+      `<div class="prow${String(r[2]).trim().startsWith('+') ? ' addon' : ''}"><div class="n">${esc(r[1])}${r[3] ? `<small>${esc(r[3])}</small>` : ''}</div><div class="p">${esc(r[2])}</div></div>`).join('')}</details>`;
+  }).join('');
+  renderCalc(rows.filter(r => r[4]));
+}
+
+function renderCalc(rows) {
+  const base = rows.find(r => r[4] === 'base');
+  if (!base) { $('#tvCalc').style.display = 'none'; return; }
+  $('#tvCalc').style.display = '';
+  const groups = {};
+  rows.filter(r => r[4] !== 'base').forEach(r => (groups[r[4]] = groups[r[4]] || []).push(r));
+  const titles = { Size:'TV size', Wall:'Wall type', Mount:'Mount type', Cables:'Wires & cables', Extra:'Extras' };
+  $('#calcGroups').innerHTML = Object.entries(groups).map(([g, opts]) => {
+    const multi = g === 'Extra';
+    return `<div class="cgroup"><h4>${esc(titles[g] || g)}</h4><div class="copts">${opts.map((o, i) =>
+      `<label class="copt"><input type="${multi ? 'checkbox' : 'radio'}" name="c_${esc(g)}" value="${num(o[2])}" data-label="${esc(o[1])}" ${!multi && i === 0 ? 'checked' : ''}><span>${esc(o[1])}${num(o[2]) ? `<em>${esc(o[2])}</em>` : ''}</span></label>`).join('')}</div></div>`;
+  }).join('');
+  const calc = () => {
+    let total = num(base[2]);
+    const lines = [[base[1], '$' + num(base[2])]];
+    $$('#calcGroups input:checked').forEach(i => { const v = +i.value; total += v; if (v) lines.push([i.dataset.label, '+$' + v]); });
+    $('#calcTotal').textContent = '$' + total;
+    $('#calcLines').innerHTML = lines.map(([a,b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
+    $('#calcBook').dataset.summary = lines.map(l => l.join(' ')).join('; ') + ` — est. $${total}`;
+  };
+  $('#calcGroups').onchange = calc; calc();
+}
+$('#calcBook').addEventListener('click', () => {
+  const sel = $('#estForm [name=Service]'); sel.value = 'TV / wall mounting';
+  const d = $('#estForm [name=Details]'); if (!d.value) d.value = 'TV mounting: ' + ($('#calcBook').dataset.summary || '');
+});
+
+function renderGallery(G = GALLERY) {
+  GALLERY_SHOWN = G;
+  const cats = [...new Set(G.map(g => g.cat))];
+  $('#filters').innerHTML = ['All', ...cats].map((c, i) => `<button class="${i ? '' : 'active'}" data-f="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#gallery').innerHTML = G.map(g => {
+    let media;
+    if (g.before && g.after) media = `<div class="ba" style="--pos:50%"><img src="${esc(g.before)}" alt="${esc(g.title)} — before" loading="lazy"><img class="after" src="${esc(g.after)}" alt="${esc(g.title)} — after" loading="lazy"><span class="bar"></span><span class="lbl b">Before</span><span class="lbl a">After</span><input type="range" min="0" max="100" value="50" aria-label="Before / after slider"></div>`;
+    else if (g.img) media = `<img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy">`;
+    else media = `<div class="ph"><div><svg><use href="#i-image"/></svg>Photo coming soon</div></div>`;
+    return `<figure class="work${g.before && g.after ? ' has-ba' : ''}" data-cat="${esc(g.cat)}">${media}<figcaption>${esc(g.title)}<small>${esc(g.place || '')}</small></figcaption></figure>`;
+  }).join('');
+  $$('.ba input').forEach(r => r.addEventListener('input', () => r.parentElement.style.setProperty('--pos', r.value + '%')));
+  $$('#filters button').forEach(b => b.addEventListener('click', () => {
+    $$('#filters button').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    $$('.work').forEach(w => w.classList.toggle('hide', b.dataset.f !== 'All' && w.dataset.cat !== b.dataset.f));
+  }));
+  const lb = $('#lightbox');
+  $$('.work:not(.has-ba)').forEach(w => w.addEventListener('click', () => { const img = w.querySelector('img'); if (!img) return; lb.querySelector('img').src = img.src; lb.classList.add('open'); }));
+  lb.onclick = () => lb.classList.remove('open');
+}
+
+/* ---------- render: defaults first, then live data from the Google Sheet ---------- */
+function renderReviews(list, S) {
+  $('#reviewList').innerHTML = list.length ? list.map(r => `<div class="review"><div class="stars">${'★'.repeat(Math.max(1, Math.min(5, +r[3] || 5)))}</div><p>${esc(r[4])}</p><div class="who"><span class="avatar">${esc(String(r[0] || '?').trim().charAt(0).toUpperCase())}</span><div><b>${esc(r[0])}</b><small>${esc([r[1], r[2]].filter(Boolean).join(' · '))}</small></div></div></div>`).join('')
+    : `<div class="review" style="grid-column:1/-1;text-align:center;align-items:center"><div class="stars">★★★★★</div><p>We're new to the neighborhood — be one of our first reviews!</p></div>`;
+  [['#revLeave', S.google_review_link], ['#revAll', S.google_reviews_page]].forEach(([id, url]) => { const a = $(id); a.style.display = url ? '' : 'none'; if (url) a.href = url; });
+}
+function renderAll(d) { applySettings(d.settings); renderZips(d.zips); renderPrices(d.prices); renderReviews(d.reviews || [], d.settings); }
+renderAll(DEFAULTS);
+renderGallery();
+if (!CONFIG.sheetUrl.startsWith('PASTE')) {
+  fetch(CONFIG.sheetUrl).then(r => r.json()).then(live => {
+    if (!live.ok) return;
+    renderAll({
+      settings: Object.assign({}, DEFAULTS.settings, live.settings || {}),
+      zips: live.zips && live.zips.length ? live.zips : DEFAULTS.zips,
+      prices: live.prices && live.prices.length ? live.prices : DEFAULTS.prices,
+      reviews: live.reviews || []
+    });
+    if (live.gallery && live.gallery.length) renderGallery(live.gallery.map(r => ({ cat: r[0], title: r[1], place: r[2], before: r[3], after: r[4], img: r[5] })));
+  }).catch(() => {});
+}
+
+/* ----- payments ----- */
+$('#walletBtn').addEventListener('click', e => { if ($('#walletBtn').dataset.off) { e.preventDefault(); alert('Apple Pay / Google Pay is being set up. Please use Zelle, Venmo, cash or check for now.'); } });
+$$('.copy').forEach(el => el.addEventListener('click', () => {
+  const t = el.textContent; navigator.clipboard && navigator.clipboard.writeText(t.replace(/^@/,''));
+  el.textContent = 'Copied ✓'; setTimeout(() => el.textContent = t, 1200);
+}));
+
+/* ----- service area map (Leaflet + OpenStreetMap) ----- */
+const ZONES = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"zip":"78641"},"geometry":{"type":"Polygon","coordinates":[[[-97.9164,30.4755],[-97.9196,30.4862],[-97.9147,30.4973],[-97.9085,30.4975],[-97.905,30.5011],[-97.9126,30.5023],[-97.9102,30.5144],[-97.9148,30.5053],[-97.9173,30.5044],[-97.9328,30.5067],[-97.9441,30.5012],[-97.9529,30.5031],[-97.9681,30.5012],[-97.9675,30.5046],[-97.9796,30.5059],[-97.9904,30.5111],[-97.9826,30.5229],[-98.0208,30.5427],[-98.0128,30.5551],[-98.06,30.5778],[-98.064,30.5825],[-98.0631,30.5897],[-98.0667,30.5928],[-98.0499,30.6242],[-98.0396,30.6186],[-98.0365,30.6117],[-98.0297,30.6147],[-98.0127,30.6168],[-98.0063,30.6275],[-97.998,30.613],[-97.991,30.6098],[-97.9779,30.6221],[-97.9737,30.6227],[-97.9763,30.6289],[-97.9721,30.6329],[-97.9415,30.6426],[-97.9461,30.6539],[-97.9416,30.6569],[-97.9414,30.6602],[-97.9377,30.6601],[-97.9364,30.655],[-97.9312,30.6529],[-97.9223,30.6536],[-97.9137,30.6461],[-97.9069,30.6507],[-97.9012,30.6499],[-97.899,30.6416],[-97.8843,30.6377],[-97.8822,30.6334],[-97.8842,30.6269],[-97.8755,30.6237],[-97.872,30.626],[-97.8733,30.6292],[-97.8778,30.6305],[-97.8815,30.6401],[-97.8713,30.6434],[-97.8696,30.6393],[-97.8629,30.6414],[-97.8596,30.6388],[-97.8581,30.6329],[-97.8605,30.6248],[-97.8651,30.6286],[-97.8612,30.6207],[-97.8551,30.6213],[-97.831,30.6096],[-97.8191,30.6119],[-97.8085,30.5874],[-97.7995,30.5955],[-97.7646,30.597],[-97.7639,30.5951],[-97.775,30.5916],[-97.7726,30.5857],[-97.7817,30.5808],[-97.7838,30.5765],[-97.7808,30.577],[-97.7804,30.5719],[-97.7628,30.5497],[-97.7776,30.547],[-97.7769,30.5373],[-97.7862,30.5384],[-97.8009,30.5294],[-97.8018,30.5351],[-97.8083,30.5347],[-97.816,30.5386],[-97.8193,30.553],[-97.8211,30.5563],[-97.8177,30.544],[-97.8346,30.5389],[-97.8381,30.5395],[-97.8402,30.5442],[-97.8469,30.5422],[-97.8455,30.539],[-97.8428,30.5396],[-97.8429,30.5371],[-97.861,30.5318],[-97.8653,30.5332],[-97.8698,30.5292],[-97.8703,30.5251],[-97.8726,30.5237],[-97.875,30.5257],[-97.8814,30.5196],[-97.8799,30.5183],[-97.8816,30.5126],[-97.8855,30.5118],[-97.8872,30.5072],[-97.882,30.5068],[-97.8763,30.5147],[-97.8712,30.5115],[-97.8665,30.5137],[-97.864,30.5082],[-97.8626,30.5114],[-97.857,30.4971],[-97.8618,30.4896],[-97.8707,30.4833],[-97.8804,30.483],[-97.8899,30.4875],[-97.8943,30.4828],[-97.8938,30.4801],[-97.8871,30.4786],[-97.8878,30.4761],[-97.8732,30.4705],[-97.865,30.4638],[-97.8585,30.4511],[-97.8587,30.4469],[-97.8736,30.4398],[-97.876,30.432],[-97.8849,30.4268],[-97.9111,30.4222],[-97.92,30.433],[-97.9257,30.4513],[-97.9239,30.4586],[-97.91,30.4663],[-97.91,30.4692],[-97.9164,30.4755]]]}},{"type":"Feature","properties":{"zip":"78626"},"geometry":{"type":"Polygon","coordinates":[[[-97.6381,30.5759],[-97.6439,30.5873],[-97.6627,30.5814],[-97.6704,30.5813],[-97.6687,30.5766],[-97.6851,30.5725],[-97.6865,30.5688],[-97.6856,30.5727],[-97.6929,30.5712],[-97.6929,30.5773],[-97.6946,30.5774],[-97.688,30.602],[-97.6905,30.6024],[-97.6865,30.6077],[-97.6911,30.626],[-97.6871,30.6331],[-97.6844,30.6332],[-97.6863,30.6392],[-97.6887,30.6388],[-97.6895,30.6334],[-97.6916,30.633],[-97.6899,30.6384],[-97.6791,30.6501],[-97.6591,30.6826],[-97.6266,30.7738],[-97.6242,30.7719],[-97.619,30.7735],[-97.6122,30.758],[-97.6047,30.7587],[-97.5958,30.7629],[-97.588,30.7544],[-97.5818,30.7563],[-97.5875,30.7686],[-97.5672,30.775],[-97.5562,30.7495],[-97.5761,30.7404],[-97.5657,30.7355],[-97.5629,30.7282],[-97.5585,30.7241],[-97.5498,30.7239],[-97.5478,30.7188],[-97.5517,30.7158],[-97.556,30.706],[-97.5525,30.7059],[-97.5461,30.684],[-97.5095,30.6978],[-97.5042,30.6848],[-97.4936,30.6879],[-97.4903,30.6799],[-97.4961,30.667],[-97.4824,30.6626],[-97.4713,30.6362],[-97.4628,30.6385],[-97.458,30.643],[-97.44,30.6463],[-97.439,30.6442],[-97.4476,30.6433],[-97.4497,30.64],[-97.4564,30.6405],[-97.4577,30.6382],[-97.4553,30.636],[-97.4623,30.631],[-97.4698,30.6328],[-97.4737,30.6291],[-97.4854,30.6269],[-97.4954,30.6284],[-97.5016,30.6268],[-97.513,30.6325],[-97.5267,30.6292],[-97.5425,30.6357],[-97.5443,30.6243],[-97.5622,30.6182],[-97.5633,30.6207],[-97.5565,30.6275],[-97.5649,30.6247],[-97.5691,30.6335],[-97.5721,30.6304],[-97.5823,30.6288],[-97.5838,30.6235],[-97.5813,30.6176],[-97.6125,30.6077],[-97.6138,30.6052],[-97.6156,30.6112],[-97.618,30.6103],[-97.6161,30.6045],[-97.6225,30.6022],[-97.6094,30.5718],[-97.6401,30.5593],[-97.6381,30.5759]]]}},{"type":"Feature","properties":{"zip":"78660"},"geometry":{"type":"Polygon","coordinates":[[[-97.6557,30.4155],[-97.6716,30.4244],[-97.6663,30.4534],[-97.6715,30.4699],[-97.6674,30.469],[-97.6646,30.4608],[-97.6595,30.4619],[-97.6506,30.4576],[-97.6482,30.4609],[-97.6512,30.4625],[-97.6516,30.4666],[-97.6496,30.4672],[-97.649,30.4631],[-97.6488,30.4674],[-97.6436,30.4673],[-97.6406,30.4721],[-97.6434,30.4778],[-97.6411,30.4811],[-97.6244,30.4879],[-97.6152,30.4879],[-97.6153,30.4896],[-97.6001,30.4881],[-97.6002,30.4971],[-97.593,30.4971],[-97.5925,30.4938],[-97.5824,30.4942],[-97.5814,30.4999],[-97.5762,30.5018],[-97.5704,30.4993],[-97.5703,30.4963],[-97.5653,30.4958],[-97.5644,30.492],[-97.5539,30.4904],[-97.551,30.4768],[-97.5477,30.4753],[-97.5441,30.4796],[-97.5282,30.4754],[-97.5283,30.4687],[-97.5244,30.468],[-97.5254,30.4617],[-97.5348,30.4471],[-97.5376,30.4484],[-97.5435,30.4393],[-97.5465,30.4408],[-97.5474,30.4362],[-97.5528,30.4336],[-97.5504,30.432],[-97.5523,30.4296],[-97.5421,30.425],[-97.5389,30.4283],[-97.5329,30.4255],[-97.5318,30.4269],[-97.5267,30.4147],[-97.5218,30.412],[-97.5238,30.4087],[-97.5341,30.4083],[-97.5378,30.4107],[-97.5515,30.3913],[-97.5698,30.4001],[-97.5711,30.3981],[-97.5777,30.4011],[-97.5802,30.3995],[-97.5825,30.4073],[-97.5857,30.4024],[-97.5939,30.4063],[-97.5895,30.4131],[-97.5954,30.4172],[-97.5911,30.4249],[-97.5966,30.4166],[-97.6047,30.4178],[-97.5999,30.4129],[-97.6021,30.4089],[-97.5983,30.4075],[-97.6012,30.4056],[-97.5988,30.4032],[-97.6007,30.4008],[-97.598,30.4],[-97.5972,30.3963],[-97.5935,30.3966],[-97.6022,30.3836],[-97.6063,30.3814],[-97.6329,30.3964],[-97.6363,30.4025],[-97.6355,30.4069],[-97.6385,30.4036],[-97.6493,30.4101],[-97.652,30.413],[-97.6462,30.4191],[-97.6489,30.431],[-97.6498,30.4296],[-97.6587,30.4345],[-97.6586,30.4217],[-97.6552,30.4201],[-97.6555,30.418],[-97.6539,30.4204],[-97.6521,30.4195],[-97.6557,30.4155]]]}},{"type":"Feature","properties":{"zip":"78664"},"geometry":{"type":"Polygon","coordinates":[[[-97.6454,30.4963],[-97.6133,30.4971],[-97.6145,30.5317],[-97.5887,30.5357],[-97.5899,30.5309],[-97.5845,30.5258],[-97.589,30.5265],[-97.5919,30.5225],[-97.5895,30.5153],[-97.5888,30.4979],[-97.6004,30.4971],[-97.6001,30.4881],[-97.6153,30.4896],[-97.6152,30.4879],[-97.6244,30.4879],[-97.6411,30.4811],[-97.6434,30.4778],[-97.6406,30.4721],[-97.6436,30.4673],[-97.6488,30.4674],[-97.649,30.4631],[-97.6496,30.4672],[-97.6516,30.4666],[-97.6512,30.4625],[-97.6482,30.4609],[-97.6506,30.4576],[-97.6595,30.4619],[-97.6646,30.4608],[-97.6674,30.469],[-97.6707,30.4699],[-97.6779,30.4933],[-97.6872,30.5133],[-97.6922,30.5355],[-97.6927,30.5582],[-97.692,30.5353],[-97.6893,30.5342],[-97.6848,30.5371],[-97.6816,30.5359],[-97.6561,30.5418],[-97.6539,30.5386],[-97.6574,30.5381],[-97.6516,30.5383],[-97.6506,30.542],[-97.6539,30.5249],[-97.6478,30.5233],[-97.6457,30.5152],[-97.6404,30.5128],[-97.6408,30.5094],[-97.6449,30.51],[-97.6454,30.4963]]]}},{"type":"Feature","properties":{"zip":"78613"},"geometry":{"type":"MultiPolygon","coordinates":[[[[-97.804,30.466],[-97.7992,30.4729],[-97.7974,30.468],[-97.804,30.466]]],[[[-97.8818,30.5134],[-97.8799,30.5183],[-97.8814,30.5196],[-97.875,30.5257],[-97.8726,30.5237],[-97.8703,30.5251],[-97.8698,30.5292],[-97.8653,30.5332],[-97.861,30.5318],[-97.8429,30.5371],[-97.8428,30.5396],[-97.8455,30.539],[-97.8469,30.5422],[-97.8402,30.5442],[-97.8381,30.5395],[-97.8346,30.5389],[-97.8177,30.544],[-97.8199,30.5528],[-97.8212,30.5562],[-97.8211,30.5563],[-97.8193,30.553],[-97.816,30.5386],[-97.8083,30.5347],[-97.8018,30.5351],[-97.8009,30.5294],[-97.7862,30.5384],[-97.7787,30.5362],[-97.7758,30.5381],[-97.7776,30.547],[-97.7628,30.5497],[-97.7605,30.5441],[-97.7686,30.5415],[-97.7668,30.5373],[-97.7696,30.5341],[-97.7572,30.5297],[-97.7561,30.5268],[-97.756,30.5293],[-97.7525,30.5279],[-97.7454,30.5192],[-97.7548,30.5139],[-97.759,30.5086],[-97.765,30.5088],[-97.7773,30.5035],[-97.7898,30.5057],[-97.7948,30.5037],[-97.8088,30.492],[-97.8071,30.4859],[-97.796,30.4817],[-97.7938,30.4752],[-97.7988,30.473],[-97.8034,30.4795],[-97.8137,30.4751],[-97.819,30.4788],[-97.8231,30.4745],[-97.8171,30.4764],[-97.8151,30.4747],[-97.8108,30.4639],[-97.82,30.4609],[-97.8225,30.4628],[-97.8212,30.4617],[-97.8263,30.4557],[-97.8363,30.4642],[-97.8437,30.4618],[-97.8412,30.4598],[-97.8458,30.4574],[-97.8476,30.4535],[-97.8579,30.4482],[-97.865,30.4638],[-97.8732,30.4705],[-97.8878,30.4761],[-97.8871,30.4786],[-97.8938,30.4801],[-97.8937,30.4843],[-97.8905,30.4875],[-97.8804,30.483],[-97.8694,30.4839],[-97.8618,30.4896],[-97.8571,30.4968],[-97.8626,30.5114],[-97.864,30.5082],[-97.8665,30.5137],[-97.8712,30.5115],[-97.8763,30.5147],[-97.882,30.5068],[-97.8872,30.5072],[-97.8855,30.5118],[-97.8818,30.5134]]]]}},{"type":"Feature","properties":{"zip":"78681"},"geometry":{"type":"Polygon","coordinates":[[[-97.7143,30.5086],[-97.7234,30.4969],[-97.722,30.49],[-97.7259,30.4935],[-97.7312,30.4881],[-97.7353,30.4919],[-97.7346,30.4949],[-97.7409,30.5002],[-97.7369,30.5107],[-97.7418,30.514],[-97.7383,30.5154],[-97.7387,30.5174],[-97.741,30.5164],[-97.7423,30.5195],[-97.7476,30.5203],[-97.7525,30.5279],[-97.756,30.5293],[-97.7561,30.5268],[-97.7572,30.5297],[-97.7696,30.5341],[-97.7668,30.5373],[-97.7686,30.5415],[-97.7605,30.5441],[-97.7634,30.5511],[-97.7804,30.5719],[-97.7808,30.577],[-97.7838,30.5765],[-97.7817,30.5808],[-97.7726,30.5857],[-97.7738,30.5885],[-97.7655,30.5907],[-97.7627,30.5827],[-97.7674,30.5807],[-97.7657,30.5764],[-97.7638,30.5739],[-97.757,30.5761],[-97.7504,30.5608],[-97.7057,30.5738],[-97.7035,30.5576],[-97.6927,30.5582],[-97.6922,30.5355],[-97.6878,30.5158],[-97.6738,30.4801],[-97.6859,30.482],[-97.6853,30.4776],[-97.6906,30.4723],[-97.6969,30.4894],[-97.705,30.4788],[-97.7091,30.4913],[-97.7049,30.4918],[-97.7048,30.4951],[-97.7088,30.5012],[-97.7002,30.5066],[-97.7017,30.5127],[-97.7143,30.5086]]]}},{"type":"Feature","properties":{"zip":"78665"},"geometry":{"type":"Polygon","coordinates":[[[-97.6381,30.5759],[-97.6401,30.5593],[-97.6094,30.5718],[-97.6017,30.5553],[-97.6012,30.5333],[-97.6145,30.5317],[-97.6133,30.4971],[-97.6454,30.4963],[-97.6449,30.51],[-97.6408,30.5094],[-97.6404,30.5128],[-97.6457,30.5152],[-97.6478,30.5233],[-97.6539,30.5249],[-97.6506,30.542],[-97.6516,30.5383],[-97.6574,30.5381],[-97.6539,30.5386],[-97.6561,30.5418],[-97.6816,30.5359],[-97.6848,30.5371],[-97.6893,30.5342],[-97.692,30.5353],[-97.6923,30.5725],[-97.6922,30.5708],[-97.6856,30.5727],[-97.6866,30.5696],[-97.6865,30.5688],[-97.6851,30.5725],[-97.6687,30.5766],[-97.6704,30.5813],[-97.6627,30.5814],[-97.6439,30.5873],[-97.6381,30.5759]]]}},{"type":"Feature","properties":{"zip":"78628"},"geometry":{"type":"Polygon","coordinates":[[[-97.803,30.6908],[-97.7856,30.6808],[-97.7752,30.6792],[-97.7579,30.6691],[-97.7518,30.6694],[-97.7494,30.6768],[-97.7363,30.6773],[-97.7306,30.675],[-97.7267,30.6666],[-97.7214,30.6702],[-97.7162,30.6877],[-97.7097,30.6929],[-97.706,30.7018],[-97.7003,30.7043],[-97.7009,30.7091],[-97.6975,30.7118],[-97.7017,30.7182],[-97.6947,30.7216],[-97.6945,30.7254],[-97.6822,30.7312],[-97.6655,30.7201],[-97.6518,30.701],[-97.6598,30.6813],[-97.6791,30.6501],[-97.6884,30.6412],[-97.6916,30.633],[-97.6895,30.6334],[-97.6887,30.6388],[-97.6862,30.6391],[-97.6844,30.6332],[-97.6871,30.6331],[-97.6911,30.626],[-97.6865,30.6077],[-97.6905,30.6024],[-97.688,30.602],[-97.6946,30.5774],[-97.6929,30.5773],[-97.6927,30.5582],[-97.7035,30.5576],[-97.7057,30.5738],[-97.7504,30.5608],[-97.757,30.5761],[-97.7638,30.5739],[-97.7657,30.5764],[-97.7674,30.5807],[-97.7627,30.5827],[-97.7655,30.5907],[-97.7738,30.5885],[-97.775,30.5915],[-97.7639,30.5951],[-97.7646,30.597],[-97.7995,30.5955],[-97.8085,30.5874],[-97.8191,30.6119],[-97.831,30.6096],[-97.8551,30.6213],[-97.8612,30.6207],[-97.8651,30.6286],[-97.8605,30.6248],[-97.8581,30.6307],[-97.8596,30.6485],[-97.8436,30.6438],[-97.8468,30.6464],[-97.8501,30.6565],[-97.8393,30.6587],[-97.8401,30.6635],[-97.838,30.6649],[-97.8406,30.6801],[-97.8436,30.6849],[-97.8349,30.6869],[-97.8288,30.6963],[-97.8235,30.6981],[-97.8094,30.6884],[-97.803,30.6908]]]}}]};
+let map, zoneLayer, pin;
+function inPoly(pt, poly) { // ray casting, poly = [ring, holes...]
+  const [x, y] = pt; let inside = false;
+  poly.forEach((ring, ri) => {
+    let c = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    if (c) inside = ri === 0 ? true : false;
+  });
+  return inside;
+}
+function zipAtPoint(lat, lon) {
+  const f = ZONES.features.find(f => {
+    const g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+    return polys.some(p => inPoly([lon, lat], p));
+  });
+  return f ? f.properties.zip : null;
+}
+const served = z => ZIPS.find(([x]) => String(x) === String(z));
+function drawZones() {
+  if (!window.L || !document.getElementById('map')) return;
+  if (!map) {
+    map = L.map('map', { scrollWheelZoom: false }).setView([30.53, -97.72], 10);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+  }
+  if (zoneLayer) zoneLayer.remove();
+  const feats = ZONES.features.filter(f => served(f.properties.zip));
+  zoneLayer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
+    style: { color: '#d9662b', weight: 2, fillColor: '#d9662b', fillOpacity: .18 },
+    onEachFeature: (f, l) => {
+      const z = f.properties.zip, s = served(z);
+      l.bindTooltip(z, { permanent: true, direction: 'center', className: 'zlabel' });
+      l.bindPopup(`<b>${z}</b> — ${esc(s ? s[1] : '')}<br>✓ We work here`);
+      l.on('click', () => focusZip(z, false));
+    }
+  }).addTo(map);
+  if (feats.length) map.fitBounds(zoneLayer.getBounds(), { padding: [10, 10] });
+}
+function focusZip(z, popup = true) {
+  $$('#zipChips .zip').forEach(el => el.classList.toggle('on', el.dataset.zip === z));
+  if (!zoneLayer) return;
+  zoneLayer.eachLayer(l => {
+    const on = l.feature.properties.zip === z;
+    l.setStyle({ fillOpacity: on ? .45 : .18, weight: on ? 3 : 2 });
+    if (on) { map.fitBounds(l.getBounds(), { padding: [20, 20] }); if (popup) l.openPopup(); }
+  });
+}
+function showResult(ok, html) { const r = $('#zipResult'); r.className = 'result ' + (ok ? 'ok' : 'no'); r.innerHTML = html; }
+$('#zipForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('#zipInput').value.trim();
+  if (!v) return;
+  if (/^\d{5}$/.test(v)) {
+    const hit = served(v);
+    if (hit) { focusZip(v); showResult(true, `✓ Yes! We serve ${esc(hit[1])} (${v}). <a href="#estimate" style="text-decoration:underline">Request an estimate →</a>`); }
+    else showResult(false, `${v} is just outside our usual area — <a href="#estimate" style="text-decoration:underline">send the job anyway</a> and we'll let you know.`);
+    return;
+  }
+  const btn = $('#zipBtn'); btn.disabled = true; btn.textContent = '…';
+  try {
+    const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=us&limit=1&viewbox=-98.2,30.9,-97.3,30.2&q=' + encodeURIComponent(v + (/tx|texas/i.test(v) ? '' : ', TX'));
+    const [hit] = await (await fetch(url, { headers: { 'Accept-Language': 'en' } })).json();
+    if (!hit) { showResult(false, "We couldn't find that address. Try adding the city, or enter just your ZIP code."); return; }
+    const lat = +hit.lat, lon = +hit.lon;
+    const pc = ((hit.address && hit.address.postcode) || '').slice(0, 5);
+    const zip = (pc && served(pc)) ? pc : (zipAtPoint(lat, lon) || pc);
+    const ok = !!served(zip);
+    if (pin) pin.remove();
+    pin = L.marker([lat, lon]).addTo(map).bindPopup(esc(hit.display_name.split(',').slice(0, 3).join(','))).openPopup();
+    map.setView([lat, lon], 13);
+    if (ok) { focusZip(zip, false); showResult(true, `✓ Great news — we work at this address (${zip}, ${esc(served(zip)[1])}). <a href="#estimate" style="text-decoration:underline">Request an estimate →</a>`); }
+    else showResult(false, `This address${zip ? ' (' + zip + ')' : ''} is just outside our usual area — <a href="#estimate" style="text-decoration:underline">send the job anyway</a> and we'll let you know.`);
+  } catch (err) {
+    showResult(false, 'Map search is unavailable right now — please enter your 5-digit ZIP code instead.');
+  } finally { btn.disabled = false; btn.textContent = 'Check'; }
+});
+
+
+/* ----- estimate form → Google Sheet ----- */
+function shrinkImage(file, maxSide = 1600, quality = 0.82) {
+  return new Promise(resolve => {
+    const fallback = () => { const r = new FileReader(); r.onload = () => resolve({ name: file.name, type: file.type || 'image/jpeg', data: r.result.split(',')[1] }); r.readAsDataURL(file); };
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve({ name: file.name.replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', data: c.toDataURL('image/jpeg', quality).split(',')[1] });
+    };
+    img.onerror = fallback;
+    img.src = URL.createObjectURL(file);
+  });
+}
+const estForm = document.getElementById('estForm'), statusEl = document.getElementById('formStatus'), sendBtn = document.getElementById('sendBtn');
+estForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!estForm.reportValidity()) return;
+  if (estForm._honey.value) return;
+  if (CONFIG.sheetUrl.startsWith('PASTE')) { statusEl.className = 'form-status err'; statusEl.textContent = 'Form is not connected yet (CONFIG.sheetUrl). Please call or text us.'; return; }
+  sendBtn.disabled = true; statusEl.className = 'form-status busy'; statusEl.textContent = 'Sending… uploading photos may take a few seconds.';
+  try {
+    const fd = new FormData(estForm), data = {};
+    fd.forEach((v, k) => { if (k !== '_honey' && typeof v === 'string') data[k] = v; });
+    data.photos = await Promise.all([...document.getElementById('photos').files].slice(0, 5).map(f => shrinkImage(f)));
+    data.page = location.href;
+    const res = await fetch(CONFIG.sheetUrl, { method: 'POST', body: JSON.stringify(data) }); // text/plain → no CORS preflight
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'Unknown error');
+    estForm.reset(); document.getElementById('previews').innerHTML = '';
+    statusEl.className = 'form-status ok'; statusEl.textContent = '✓ Thank you! Your request was sent. We\'ll get back to you within 1 business day.';
+  } catch (err) {
+    statusEl.className = 'form-status err'; statusEl.textContent = 'Sorry, something went wrong. Please call or text us instead. (' + err.message + ')';
+  } finally { sendBtn.disabled = false; }
+});
+
+
+
+// photo previews + limits
+const input = document.getElementById('photos'), prev = document.getElementById('previews'), drop = document.getElementById('drop');
+function showPreviews(){
+  prev.innerHTML='';
+  let files=[...input.files];
+  if (files.length>5){ alert('Please choose up to 5 photos.'); input.value=''; return; }
+  const total=files.reduce((s,f)=>s+f.size,0);
+  if (total>60*1024*1024){ alert('Photos are too large. Please choose fewer photos.'); input.value=''; return; }
+  files.forEach(f=>{ const i=document.createElement('img'); i.src=URL.createObjectURL(f); prev.appendChild(i); });
+}
+input.addEventListener('change', showPreviews);
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('drag')));
+drop.addEventListener('drop',e=>{e.preventDefault(); input.files=e.dataTransfer.files; showPreviews();});
+
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+// reveal on scroll
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

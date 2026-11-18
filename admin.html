@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>vrCraft — Admin</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%2316202b%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2254%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20fill%3D%22%23fff%22%3EVR%3C/text%3E%3Crect%20x%3D%2214%22%20y%3D%2266%22%20width%3D%2272%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23f7f3ec%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2269.5%22%20width%3D%2228%22%20height%3D%2211%22%20rx%3D%225.5%22%20fill%3D%22%2316202b%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2275%22%20r%3D%224%22%20fill%3D%22%23d9662b%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16202b;--ink2:#243243;--cream:#f7f3ec;--copper:#d9662b;--line:#e4ddd0;--muted:#5d6670;--ok:#4f7a4e;--bad:#b23a1d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif}
+button,input,select,textarea{font:inherit}
+.btn{border:0;border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--ink);color:#fff;white-space:nowrap}
+.btn.copper{background:var(--copper)}.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 10px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:wait}
+input,select,textarea{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);border-color:transparent}
+textarea{min-height:80px;resize:vertical}
+label.l{font-size:.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{background:#fff;border-radius:16px;padding:32px;width:100%;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.08);display:grid;gap:14px}
+#login h1{font-size:1.6rem}#login h1 b{color:var(--copper)}
+.err{color:var(--bad);font-weight:600;min-height:20px}
+/* app */
+#app{display:none}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
+header .in{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:1.2rem;flex:1}header h1 b{color:var(--copper)}
+#status{font-size:.85rem;color:#b7c0ca}
+#status.dirty{color:#f2b13b}#status.saved{color:#9fd59a}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:9;overflow-x:auto}
+nav.tabs .in{max-width:1100px;margin:0 auto;display:flex;gap:4px;padding:0 12px}
+nav.tabs button{background:none;border:0;padding:14px 14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-color:var(--copper)}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 120px}
+.panel{display:none}.panel.on{display:block}
+.hint{color:var(--muted);font-size:.9rem;margin:-4px 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+.row{display:grid;gap:8px;align-items:end}
+.prow{grid-template-columns:150px 1.5fr 130px 1.2fr 110px auto}
+.zrow{grid-template-columns:120px 1fr auto}
+.acts{display:flex;gap:4px;align-items:center}
+.acts .btn{padding:7px 9px}
+.show{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.show input{width:18px;height:18px}
+.card.hidden{opacity:.55}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar select,.toolbar input{max-width:260px}
+.ph{display:flex;gap:8px;align-items:center}
+.ph img{width:64px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--cream)}
+.up{position:relative;overflow:hidden}.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 18px;display:flex;justify-content:center;gap:12px;z-index:20;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.savebar .btn{min-width:200px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{color:#fff;font-size:.85rem;text-decoration:underline;opacity:.85}
+@media (max-width:820px){
+  .prow{grid-template-columns:1fr 1fr}.prow .wide{grid-column:1/-1}
+  .g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}
+  nav.tabs{top:96px}
+}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="loginForm">
+    <h1>vr<b>Craft</b> Admin</h1>
+    <div><label class="l">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+    <button class="btn copper" id="loginBtn">Log in</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</section>
+
+<div id="app">
+  <header><div class="in">
+    <h1>vr<b>Craft</b> Admin</h1>
+    <span id="status">All changes saved</span>
+    <div class="links"><a href="index.html" target="_blank">View website ↗</a><a id="sheetLink" href="#" target="_blank">Clients sheet ↗</a><a href="#" id="logout">Log out</a></div>
+  </div></header>
+  <nav class="tabs"><div class="in">
+    <button data-t="settings" class="on">Contacts &amp; payments</button>
+    <button data-t="prices">Prices</button>
+    <button data-t="zips">Service area</button>
+    <button data-t="reviews">Reviews</button>
+    <button data-t="gallery">Photos</button>
+  </div></nav>
+  <main>
+    <div class="panel on" id="p-settings"><p class="hint">Phone, email, hours and payment details shown across the website.</p><div class="card grid g2" id="settingsBox"></div></div>
+    <div class="panel" id="p-prices">
+      <p class="hint">Price text is shown exactly as typed: <b>from $99</b>, <b>$59</b>, <b>+$40</b>, <b>from $9 / sq ft</b>, <b>included</b>. "Calc" is only for the TV calculator. Uncheck <b>Show</b> to hide a line without deleting it.</p>
+      <div class="toolbar"><select id="catFilter"></select><input id="priceSearch" placeholder="Search…"><button class="btn light" id="addPrice">+ Add price line</button></div>
+      <div id="priceBox"></div>
+    </div>
+    <div class="panel" id="p-zips"><p class="hint">ZIP codes you serve. The address checker and the list on the website use these. (Map shading for a brand-new ZIP needs a file update — ask your developer.)</p><div id="zipBox"></div><button class="btn light" id="addZip">+ Add ZIP</button></div>
+    <div class="panel" id="p-reviews"><p class="hint">Paste real customer reviews (with the customer's OK). Newest first is best.</p><button class="btn light" id="addReview" style="margin-bottom:12px">+ Add review</button><div id="reviewBox"></div></div>
+    <div class="panel" id="p-gallery"><p class="hint">Upload a <b>Before</b> + <b>After</b> pair for a slider, or a single photo. Photos are stored in your Google Drive.</p><button class="btn light" id="addPhoto" style="margin-bottom:12px">+ Add project</button><div id="galleryBox"></div></div>
+  </main>
+  <div class="savebar"><button class="btn copper" id="saveBtn">Save changes</button></div>
+</div>
+
+<script>
+/* Same URL as CONFIG.sheetUrl in index.html */
+const SHEET_URL = "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+const SETTING_LABELS = {
+  phone:'Phone', email:'Email', hours:'Working hours', zelle:'Zelle (phone or email)', venmo:'Venmo username (no @)',
+  deposit:'Deposit amount', check_name:'Checks payable to', apple_pay_link:'Apple Pay / Google Pay link (Stripe or Square)',
+  deposit_policy:'Deposit policy text', min_charge:'Minimum service call', min_charge_text:'Minimum service call — text',
+  guarantee_days:'Workmanship guarantee (days)', cancel_notice:'Cancellation notice (e.g. 24 hours)', cancel_fee:'Late-cancellation fee', referral_amount:'Referral reward (empty = hide)',
+  google_review_link:'"Leave a Google review" link', google_reviews_page:'"See all reviews" link', price_note:'Note under prices'
+};
+const LONG = ['deposit_policy','min_charge_text','price_note'];
+const CALC = ['', 'base', 'Size', 'Wall', 'Mount', 'Cables', 'Extra'];
+let D = null, PW = '', dirty = false;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function api(body) {
+  const r = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify(Object.assign({ pw: PW }, body)) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Error'); return j;
+}
+function setDirty(v) { dirty = v; const s = $('#status'); s.className = v ? 'dirty' : 'saved'; s.textContent = v ? '● Unsaved changes' : '✓ All changes saved'; }
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('input', e => { if (e.target.closest('#app main')) setDirty(true); });
+document.addEventListener('change', e => { if (e.target.closest('#app main')) setDirty(true); });
+
+/* ---------- login ---------- */
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (SHEET_URL.startsWith('PASTE')) { $('#loginErr').textContent = 'Paste your Apps Script URL into SHEET_URL in admin.html first.'; return; }
+  PW = $('#pw').value; $('#loginBtn').disabled = true; $('#loginErr').textContent = '';
+  try { D = await api({ action: 'admin_login' }); try { sessionStorage.setItem('vr_pw', PW); } catch (_) {} start(); }
+  catch (err) { $('#loginErr').textContent = err.message; }
+  finally { $('#loginBtn').disabled = false; }
+});
+$('#logout').onclick = e => { e.preventDefault(); try { sessionStorage.removeItem('vr_pw'); } catch (_) {} location.reload(); };
+try { const p = sessionStorage.getItem('vr_pw'); if (p && !SHEET_URL.startsWith('PASTE')) { PW = p; api({ action: 'admin_login' }).then(d => { D = d; start(); }).catch(() => {}); } } catch (_) {}
+
+function start() {
+  $('#login').style.display = 'none'; $('#app').style.display = 'block';
+  $('#sheetLink').href = D.sheet || '#';
+  renderSettings(); renderPrices(); renderZips(); renderReviews(); renderGallery(); setDirty(false);
+}
+$$('nav.tabs button').forEach(b => b.onclick = () => {
+  $$('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.t));
+  window.scrollTo(0, 0);
+});
+
+/* ---------- helpers for list editors ---------- */
+function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+function acts(kind, i) { return `<div class="acts"><button class="btn light sm" data-k="${kind}" data-i="${i}" data-a="up" title="Move up">↑</button><button class="btn light sm" data-k="${kind}" data-i="${i}" data-a="down" title="Move down">↓</button><button class="btn light sm" data-k="${kind}" data-i="${i}" data-a="del" title="Delete" style="color:#b23a1d">✕</button></div>`; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const k = b.dataset.k, i = +b.dataset.i, arr = D[k];
+  if (b.dataset.a === 'del') { if (!confirm('Delete this line?')) return; arr.splice(i, 1); }
+  if (b.dataset.a === 'up') move(arr, i, -1);
+  if (b.dataset.a === 'down') move(arr, i, 1);
+  setDirty(true); ({ prices: renderPrices, zips: renderZips, reviews: renderReviews, gallery: renderGallery })[k]();
+});
+// generic binding: inputs with data-k/data-i/data-c update D[k][i][c]
+document.addEventListener('input', e => {
+  const t = e.target; if (t.dataset.k == null || t.dataset.c == null) return;
+  D[t.dataset.k][+t.dataset.i][+t.dataset.c] = t.type === 'checkbox' ? t.checked : t.value;
+  if (t.type === 'checkbox') t.closest('.card').classList.toggle('hidden', !t.checked);
+});
+document.addEventListener('change', e => { const t = e.target; if (t.type === 'checkbox' && t.dataset.k) t.dispatchEvent(new Event('input', { bubbles: true })); });
+const inp = (k, i, c, v, ph = '', attrs = '') => `<input data-k="${k}" data-i="${i}" data-c="${c}" value="${esc(v)}" placeholder="${esc(ph)}" ${attrs}>`;
+const show = (k, i, c, v) => `<label class="show"><input type="checkbox" data-k="${k}" data-i="${i}" data-c="${c}" ${v !== false ? 'checked' : ''}>Show</label>`;
+
+/* ---------- settings ---------- */
+function renderSettings() {
+  const keys = [...new Set([...Object.keys(SETTING_LABELS), ...Object.keys(D.settings)])];
+  $('#settingsBox').innerHTML = keys.map(k => `<div${LONG.includes(k) ? ' style="grid-column:1/-1"' : ''}><label class="l">${esc(SETTING_LABELS[k] || k)}</label>${LONG.includes(k) ? `<textarea data-s="${k}">${esc(D.settings[k] || '')}</textarea>` : `<input data-s="${k}" value="${esc(D.settings[k] || '')}">`}</div>`).join('');
+  $$('[data-s]').forEach(el => el.addEventListener('input', () => D.settings[el.dataset.s] = el.value));
+}
+
+/* ---------- prices ---------- */
+function renderPrices() {
+  const cats = [...new Set(D.prices.map(r => r[0]).filter(Boolean))];
+  const cur = $('#catFilter').value || 'All';
+  $('#catFilter').innerHTML = ['All', ...cats].map(c => `<option ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const q = ($('#priceSearch').value || '').toLowerCase();
+  $('#priceBox').innerHTML = `<datalist id="catList">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>` + D.prices.map((r, i) => {
+    if (cur !== 'All' && r[0] !== cur) return '';
+    if (q && !r.join(' ').toLowerCase().includes(q)) return '';
+    return `<div class="card row prow${r[5] === false ? ' hidden' : ''}">
+      <div><label class="l">Category</label>${inp('prices', i, 0, r[0], '', 'list="catList"')}</div>
+      <div class="wide"><label class="l">Item</label>${inp('prices', i, 1, r[1])}</div>
+      <div><label class="l">Price</label>${inp('prices', i, 2, r[2], 'from $99')}</div>
+      <div class="wide"><label class="l">Note</label>${inp('prices', i, 3, r[3])}</div>
+      <div><label class="l">Calc</label><select data-k="prices" data-i="${i}" data-c="4">${CALC.map(c => `<option ${c === (r[4] || '') ? 'selected' : ''} value="${c}">${c || '—'}</option>`).join('')}</select></div>
+      <div class="acts">${show('prices', i, 5, r[5])}${acts('prices', i)}</div></div>`;
+  }).join('');
+}
+$('#catFilter').onchange = renderPrices; $('#priceSearch').oninput = renderPrices;
+$('#addPrice').onclick = () => { const c = $('#catFilter').value; D.prices.push([c && c !== 'All' ? c : '', '', '', '', '', true]); setDirty(true); $('#priceSearch').value = ''; renderPrices(); $('#priceBox').lastElementChild.scrollIntoView({ block: 'center' }); };
+
+/* ---------- zips ---------- */
+function renderZips() {
+  $('#zipBox').innerHTML = D.zips.map((r, i) => `<div class="card row zrow"><div><label class="l">ZIP</label>${inp('zips', i, 0, r[0], '78613', 'inputmode="numeric" maxlength="5"')}</div><div><label class="l">Area name</label>${inp('zips', i, 1, r[1], 'Cedar Park')}</div>${acts('zips', i)}</div>`).join('');
+}
+$('#addZip').onclick = () => { D.zips.push(['', '']); setDirty(true); renderZips(); };
+
+/* ---------- reviews ---------- */
+function renderReviews() {
+  $('#reviewBox').innerHTML = D.reviews.map((r, i) => `<div class="card grid${r[5] === false ? ' hidden' : ''}">
+    <div class="grid g3"><div><label class="l">Customer name</label>${inp('reviews', i, 0, r[0], 'Sarah M.')}</div><div><label class="l">Area</label>${inp('reviews', i, 1, r[1], 'Cedar Park')}</div><div><label class="l">Service</label>${inp('reviews', i, 2, r[2], 'TV mounting')}</div></div>
+    <div><label class="l">Review text</label><textarea data-k="reviews" data-i="${i}" data-c="4">${esc(r[4])}</textarea></div>
+    <div class="toolbar" style="margin:0;justify-content:space-between"><div style="display:flex;gap:10px;align-items:center"><label class="l" style="margin:0">Stars</label><select data-k="reviews" data-i="${i}" data-c="3" style="width:90px">${[5,4,3,2,1].map(n => `<option ${+r[3] === n ? 'selected' : ''}>${n}</option>`).join('')}</select>${show('reviews', i, 5, r[5])}</div>${acts('reviews', i)}</div></div>`).join('') || '<p class="hint">No reviews yet.</p>';
+}
+$('#addReview').onclick = () => { D.reviews.unshift(['', '', '', 5, '', true]); setDirty(true); renderReviews(); };
+
+/* ---------- gallery ---------- */
+function photoField(i, c, label) {
+  const url = D.gallery[i][c] || '';
+  return `<div><label class="l">${label}</label><div class="ph">${url ? `<img src="${esc(url)}" alt="">` : '<img alt="">'}<label class="btn light sm up">Upload<input type="file" accept="image/*" data-up="${i}:${c}"></label>${url ? `<button class="btn light sm" data-clear="${i}:${c}">✕</button>` : ''}</div></div>`;
+}
+function renderGallery() {
+  $('#galleryBox').innerHTML = D.gallery.map((r, i) => `<div class="card grid${r[6] === false ? ' hidden' : ''}">
+    <div class="grid g3"><div><label class="l">Category (filter button)</label>${inp('gallery', i, 0, r[0], 'Drywall')}</div><div><label class="l">Title</label>${inp('gallery', i, 1, r[1], 'Drywall patch & texture')}</div><div><label class="l">Place</label>${inp('gallery', i, 2, r[2], 'Cedar Park')}</div></div>
+    <div class="grid g3">${photoField(i, 3, 'Before')}${photoField(i, 4, 'After')}${photoField(i, 5, 'Single photo (no slider)')}</div>
+    <div class="toolbar" style="margin:0;justify-content:space-between">${show('gallery', i, 6, r[6])}${acts('gallery', i)}</div></div>`).join('') || '<p class="hint">No projects yet.</p>';
+}
+$('#addPhoto').onclick = () => { D.gallery.unshift(['', '', '', '', '', '', true]); setDirty(true); renderGallery(); };
+function shrink(file, max = 1800, q = .85) {
+  return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q).split(',')[1]); }; img.onerror = () => rej(new Error('Cannot read this image')); img.src = URL.createObjectURL(file); });
+}
+document.addEventListener('change', async e => {
+  const t = e.target; if (!t.dataset.up || !t.files[0]) return;
+  const [i, c] = t.dataset.up.split(':').map(Number);
+  const lbl = t.parentElement; lbl.firstChild.textContent = 'Uploading…';
+  try { const data = await shrink(t.files[0]); const r = await api({ action: 'admin_upload', name: t.files[0].name.replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', data }); D.gallery[i][c] = r.url; setDirty(true); renderGallery(); }
+  catch (err) { alert('Upload failed: ' + err.message); lbl.firstChild.textContent = 'Upload'; }
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-clear]'); if (!b) return; const [i, c] = b.dataset.clear.split(':').map(Number); D.gallery[i][c] = ''; setDirty(true); renderGallery(); });
+
+/* ---------- save ---------- */
+$('#saveBtn').onclick = async () => {
+  const bad = D.zips.find(r => r[0] && !/^\d{5}$/.test(String(r[0]).trim()));
+  if (bad) { alert('ZIP "' + bad[0] + '" must be 5 digits.'); return; }
+  $('#saveBtn').disabled = true; $('#saveBtn').textContent = 'Saving…';
+  try {
+    await api({ action: 'admin_save', settings: D.settings, prices: D.prices.filter(r => r[0] || r[1]), zips: D.zips.filter(r => r[0]), reviews: D.reviews.filter(r => r[4]), gallery: D.gallery.filter(r => r[1] || r[3] || r[4] || r[5]) });
+    setDirty(false);
+  } catch (err) { alert('Save failed: ' + err.message); }
+  finally { $('#saveBtn').disabled = false; $('#saveBtn').textContent = 'Save changes'; }
+};
+</script>
+</body>
+</html>
