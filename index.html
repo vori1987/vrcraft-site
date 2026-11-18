@@ -561,7 +561,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     </div>
 
     <div class="min-note reveal"><b id="minCharge">$120</b><span id="minText">minimum service call — includes the first 2 hours of labor. Bundle small jobs into one visit and save.</span></div>
-    <div class="min-note reveal" style="background:#fff4ec;color:var(--ink);border:1px solid #f1cdb5"><b>🚛</b><span style="color:var(--ink)"><strong>Haul-away is not included.</strong> Old materials and job debris (old cabinets, flooring, fencing, etc.) are bagged and left on site. Need it gone? We can haul small loads or arrange a junk-removal service or dumpster for an additional fee based on volume — just ask in your estimate.</span></div>
+    <div class="min-note reveal" style="background:#fff4ec;color:var(--ink);border:1px solid #f1cdb5"><b>🚛</b><span style="color:var(--ink)"><strong>Haul-away is not included.</strong> Old materials and job debris (old cabinets, flooring, fencing, etc.) are bagged and left on site — removal is the customer's responsibility. For larger cleanouts, a local junk-removal service or a dumpster rental works well.</span></div>
     <div class="plist" id="priceList"></div>
     <p class="fine">vrCraft is fully insured. We take on handyman work that does not require a state trade license; for licensed electrical, plumbing or HVAC work we're happy to refer you to a licensed pro.</p>
     <p class="fine" id="priceFine">Prices are starting estimates for labor in our service area. Materials are extra unless noted. Final price is confirmed in writing before work starts.</p>
@@ -724,8 +724,8 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
       <div class="f"><label>How high is the work?</label>
         <select name="Work_height"><option>Floor / within reach</option><option>Step ladder (up to 8 ft)</option><option>Tall ladder (8–12 ft, high ceiling)</option><option>Over 12 ft / stairwell / 2nd story outside</option><option>Roof or attic</option><option>Not sure — see photos</option></select>
       </div>
-      <div class="f"><label>Need old materials hauled away?</label>
-        <select name="Haul_away"><option>No</option><option>Yes — small load</option><option>Yes — large (old kitchen, demo, etc.)</option><option>Not sure</option></select>
+      <div class="f"><label>Old materials &amp; debris</label>
+        <select name="Haul_away"><option>Bag &amp; leave on site (standard)</option><option>I'll arrange removal myself</option><option>Not sure yet</option></select>
       </div>
       <div class="f"><label>Best way to reach you</label>
         <select name="Contact_by"><option>Text</option><option>Phone call</option><option>Email</option></select>
@@ -746,7 +746,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     <div class="section-head reveal">
       <span class="eyebrow">Payments</span>
       <h2>Easy ways to pay</h2>
-      <p>Reserve your date with a deposit through Zelle or Venmo. Pay the balance when the job is done — by Apple Pay, Google Pay, Zelle, Venmo, cash or check.</p>
+      <p>Reserve your date with a deposit through Zelle or Venmo. Pay the balance when the job is done — by Apple Pay, Google Pay, Zelle, Venmo or cash. Checks are accepted from repeat clients only.</p>
     </div>
     <div class="pay-grid">
       <div class="pay main reveal">
@@ -759,7 +759,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
         </div>
         <ul>
           <li><svg class="i"><use href="#i-check"/></svg>Credited in full to your final bill</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Needed only for bigger jobs (we'll tell you in the estimate)</li>
+          <li><svg class="i"><use href="#i-check"/></svg>For every job, big or small — it reserves your date</li>
         </ul>
         <a id="venmoBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Pay Deposit with Venmo</a>
       </div>
@@ -777,14 +777,14 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
         <h3>Cash or check</h3>
         <p>Prefer to pay in person? Pay on completion after the final walkthrough.</p>
         <ul>
-          <li><svg class="i"><use href="#i-check"/></svg>Checks payable to <b id="checkName">vrCraft</b></li>
+          <li><svg class="i"><use href="#i-check"/></svg>Checks (repeat clients only) payable to <b id="checkName">vrCraft</b></li>
           <li><svg class="i"><use href="#i-check"/></svg>Receipt provided on request</li>
           <li><svg class="i"><use href="#i-check"/></svg>Zelle / Venmo also fine for the balance</li>
         </ul>
       </div>
     </div>
     <div class="pay-methods reveal">We accept:
-      <span class="m">Apple Pay</span><span class="m">Google Pay</span><span class="m">Zelle</span><span class="m">Venmo</span><span class="m">Cash</span><span class="m">Check</span>
+      <span class="m">Apple Pay</span><span class="m">Google Pay</span><span class="m">Zelle</span><span class="m">Venmo</span><span class="m">Cash</span><span class="m">Check (repeat clients)</span>
     </div>
     <p class="reveal" id="depPolicy" style="margin-top:14px;font-size:.84rem;color:var(--muted)"></p>
   </div>
@@ -807,11 +807,11 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
       <details><summary>Are you insured?</summary><p>Yes, vrCraft is fully insured. A certificate of insurance is available on request — handy for HOAs and property managers.</p></details>
       <details><summary>How does the deposit work?</summary><p>We ask for a <span data-s="deposit">$50</span> deposit by Zelle or Venmo to reserve your date — for any job, big or small. It's credited in full to your final invoice.</p></details>
       <details><summary>What if I need to cancel or reschedule?</summary><p>No problem — just give us at least <span data-s="cancel_notice">24 hours</span> notice. Same-day cancellations or no-access on arrival may be charged a <span data-s="cancel_fee">$50</span> trip fee.</p></details>
-      <details><summary>Do you haul away old materials?</summary><p>Not by default. Old materials and debris are bagged and left on site. If you want them gone, we can haul small loads or arrange junk removal or a dumpster for an extra fee based on volume.</p></details>
+      <details><summary>Do you haul away old materials?</summary><p>No — we don't offer haul-away. Old materials and job debris are bagged and left neatly on site, and removal is the customer's responsibility. A local junk-removal service or your regular trash pickup works well for most jobs.</p></details>
       <details><summary>Do you do electrical, plumbing or HVAC?</summary><p>We take on handyman work that doesn't require a state trade license — including most smart-home installs: video doorbells, smart locks and thermostats on battery or existing wiring. For licensed electrical, plumbing or HVAC work we'll gladly refer you to a licensed pro we trust.</p></details>
       <details><summary>Do you work on ladders and high ceilings?</summary><p>Yes, within safe limits. Tell us the working height in your request (or include a wide photo) so we bring the right ladder. Very high or hard-to-reach work may carry an extra charge or need a site visit first.</p></details>
       <details><summary>Do I need to be home?</summary><p>Someone 18+ should be home at the start and at the end for the walkthrough. Please secure pets and clear the work area if you can — it saves you money on hourly jobs.</p></details>
-      <details><summary>Do you buy materials?</summary><p>We can. Materials are billed at cost plus a small pickup fee, with receipts. You're also welcome to buy them yourself — we'll send you a list.</p></details>
+      <details><summary>Do you buy materials?</summary><p>Small materials — yes, we'll pick them up: billed at cost plus a $25 pickup fee, with receipts. Or buy them yourself — we'll send you a list. Large or bulky materials (doors, vanities, drywall sheets, lumber, big fixtures) we don't buy or transport: please order those with delivery to your home before the job — or we can arrange the delivery for you for an additional fee, quoted upfront.</p></details>
     </div>
   </div>
 </section>
@@ -866,7 +866,7 @@ const DEFAULTS = {
     zelle: "YOUR_ZELLE_PHONE_OR_EMAIL",
     venmo: "your-venmo-username",
     deposit: "$50",
-    check_name: "vrCraft",
+    check_name: "Volodymyr Riabokon",
     apple_pay_link: "",
     deposit_policy: "A $50 deposit books your date — for any job, big or small — and is credited in full toward your final invoice.",
     min_charge: "$120",
