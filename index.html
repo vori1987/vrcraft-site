@@ -738,7 +738,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 </section>
 
 <!-- ============ PAYMENTS ============
-     Fill in YOUR Zelle / Venmo details in the PAY config at the bottom <script>.
+     Fill in YOUR Zelle / Venmo / Cash App details in the PAY config at the bottom <script>.
      Apple Pay / Google Pay need a free Stripe or Square "Payment Link" — paste it into PAY.applePayLink.
 ================================================== -->
 <section class="section" id="pay">
@@ -746,22 +746,24 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     <div class="section-head reveal">
       <span class="eyebrow">Payments</span>
       <h2>Easy ways to pay</h2>
-      <p>Reserve your date with a deposit through Zelle or Venmo. Pay the balance when the job is done — by Apple Pay, Google Pay, Zelle, Venmo or cash. Checks are accepted from repeat clients only.</p>
+      <p>Reserve your date with a deposit through Zelle, Venmo or Cash App. Pay the balance when the job is done — by Apple Pay, Google Pay, Zelle, Venmo, Cash App or cash. Checks are accepted from repeat clients only.</p>
     </div>
     <div class="pay-grid">
       <div class="pay main reveal">
         <h3>Reserve with a deposit</h3>
         <div class="amt" id="depAmt">$50</div>
-        <p>Send by Zelle or Venmo to lock in your date. Please add your <b style="color:#fff">name + job address</b> in the memo.</p>
+        <p>Send by Zelle, Venmo or Cash App to lock in your date. Please add your <b style="color:#fff">name + job address</b> in the memo.</p>
         <div class="alt-pay dark">
           <div><b>Zelle</b><span class="copy" data-copy="zelle"></span></div>
           <div><b>Venmo</b><span class="copy" data-copy="venmo"></span></div>
+          <div><b>Cash App</b><span class="copy" data-copy="cashapp"></span></div>
         </div>
         <ul>
           <li><svg class="i"><use href="#i-check"/></svg>Credited in full to your final bill</li>
           <li><svg class="i"><use href="#i-check"/></svg>For every job, big or small — it reserves your date</li>
         </ul>
         <a id="venmoBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Pay Deposit with Venmo</a>
+        <a id="cashappBtn" href="#" target="_blank" rel="noopener" class="btn btn-dark" style="margin-left:8px">Pay Deposit with Cash App</a>
       </div>
       <div class="pay reveal">
         <h3>Apple Pay / Google Pay</h3>
@@ -779,12 +781,12 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
         <ul>
           <li><svg class="i"><use href="#i-check"/></svg>Checks (repeat clients only) payable to <b id="checkName">vrCraft</b></li>
           <li><svg class="i"><use href="#i-check"/></svg>Receipt provided on request</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Zelle / Venmo also fine for the balance</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Zelle / Venmo / Cash App also fine for the balance</li>
         </ul>
       </div>
     </div>
     <div class="pay-methods reveal">We accept:
-      <span class="m">Apple Pay</span><span class="m">Google Pay</span><span class="m">Zelle</span><span class="m">Venmo</span><span class="m">Cash</span><span class="m">Check (repeat clients)</span>
+      <span class="m">Apple Pay</span><span class="m">Google Pay</span><span class="m">Zelle</span><span class="m">Venmo</span><span class="m">Cash App</span><span class="m">Cash</span><span class="m">Check (repeat clients)</span>
     </div>
     <p class="reveal" id="depPolicy" style="margin-top:14px;font-size:.84rem;color:var(--muted)"></p>
   </div>
@@ -805,13 +807,14 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     <div class="faq reveal">
       <details open><summary>Is your work guaranteed?</summary><p>Yes. Every job comes with a <span data-s="guarantee_days">30</span>-day workmanship guarantee. If something we did isn't right, we come back and fix it at no charge. (Materials and products follow their manufacturer's warranty.)</p></details>
       <details><summary>Are you insured?</summary><p>Yes, vrCraft is fully insured. A certificate of insurance is available on request — handy for HOAs and property managers.</p></details>
-      <details><summary>How does the deposit work?</summary><p>We ask for a <span data-s="deposit">$50</span> deposit by Zelle or Venmo to reserve your date — for any job, big or small. It's credited in full to your final invoice.</p></details>
+      <details><summary>How does the deposit work?</summary><p>We ask for a <span data-s="deposit">$50</span> deposit by Zelle, Venmo or Cash App to reserve your date — for any job, big or small. It's credited in full to your final invoice.</p></details>
       <details><summary>What if I need to cancel or reschedule?</summary><p>No problem — just give us at least <span data-s="cancel_notice">24 hours</span> notice. Same-day cancellations or no-access on arrival may be charged a <span data-s="cancel_fee">$50</span> trip fee.</p></details>
       <details><summary>Do you haul away old materials?</summary><p>No — we don't offer haul-away. Old materials and job debris are bagged and left neatly on site, and removal is the customer's responsibility. A local junk-removal service or your regular trash pickup works well for most jobs.</p></details>
       <details><summary>Do you do electrical, plumbing or HVAC?</summary><p>We take on handyman work that doesn't require a state trade license — including most smart-home installs: video doorbells, smart locks and thermostats on battery or existing wiring. For licensed electrical, plumbing or HVAC work we'll gladly refer you to a licensed pro we trust.</p></details>
       <details><summary>Do you work on ladders and high ceilings?</summary><p>Yes, within safe limits. Tell us the working height in your request (or include a wide photo) so we bring the right ladder. Very high or hard-to-reach work may carry an extra charge or need a site visit first.</p></details>
       <details><summary>Do I need to be home?</summary><p>Someone 18+ should be home at the start and at the end for the walkthrough. Please secure pets and clear the work area if you can — it saves you money on hourly jobs.</p></details>
-      <details><summary>Do you buy materials?</summary><p>Small materials — yes, we'll pick them up: billed at cost plus a $25 pickup fee, with receipts. Or buy them yourself — we'll send you a list. Large or bulky materials (doors, vanities, drywall sheets, lumber, big fixtures) we don't buy or transport: please order those with delivery to your home before the job — or we can arrange the delivery for you for an additional fee, quoted upfront.</p></details>
+      <details><summary>Do you buy materials?</summary><p>Small materials — yes, we'll pick them up: billed at cost plus a $25 pickup fee, with receipts. The pickup fee is charged once per job — if we need a second trip, that's on us. Or buy them yourself — we'll send you a list. Large or bulky materials (doors, vanities, drywall sheets, lumber, big fixtures) we don't buy or transport: please order those with delivery to your home before the job — or we can arrange the delivery for you for an additional fee, quoted upfront.</p></details>
+      <details><summary>What does the 30-day guarantee cover?</summary><p>Our 30-day guarantee covers the installation work itself: if something leaks, loosens or fails because of how it was installed, we come back and make it right free — including a free visit to check what went wrong. If a part itself fails (a manufacturer defect), the part is covered by the store or manufacturer warranty; the return visit is billed as regular work — unless we supplied the part and it's within the 30-day guarantee period, in which case we replace it free, labor included. Parts you supply are covered for installation workmanship only.</p></details>
     </div>
   </div>
 </section>
@@ -855,7 +858,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
    DEFAULTS below are used until then / if the sheet can't be reached.
    ===================================================== */
 const CONFIG = {
-  sheetUrl: "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE"
+  sheetUrl: "https://script.google.com/macros/s/AKfycbzUwnwh5k-42spJ5eKx7kIZ6-tsraCrczhaveBppB_0BtEAaYRZZkVfJY93ArE1HIvdww/exec"
 };
 
 const DEFAULTS = {
@@ -865,6 +868,7 @@ const DEFAULTS = {
     hours: "Mon–Sat 8am–6pm",
     zelle: "YOUR_ZELLE_PHONE_OR_EMAIL",
     venmo: "your-venmo-username",
+    cashapp: "VovaNin",
     deposit: "$50",
     check_name: "Volodymyr Riabokon",
     apple_pay_link: "",
@@ -947,6 +951,8 @@ const DEFAULTS = {
     ["Kitchen & Bath Touch-ups", "Recaulk kitchen counter / backsplash", "from $99", "", ""],
     ["Kitchen & Bath Touch-ups", "Dishwasher installation", "from $139", "built-in, under-counter", ""],
     ["Kitchen & Bath Touch-ups", "Garbage disposal replacement", "from $109", "", ""],
+    ["Kitchen & Bath Touch-ups", "Toilet replacement", "from $199", "your toilet · new wax ring & supply line · base caulked", ""],
+    ["Kitchen & Bath Touch-ups", "Flange repair (repair ring)", "+$69", "if the flange is damaged or sits below floor level", ""],
     ["Furniture Assembly", "Small item (nightstand, chair)", "from $49", "", ""],
     ["Furniture Assembly", "Dresser, desk or bed", "from $89", "", ""],
     ["Furniture Assembly", "IKEA PAX — first section (up to 100 cm wide, 201 cm high)", "from $149", "hinged doors included", ""],
@@ -955,7 +961,9 @@ const DEFAULTS = {
     ["Furniture Assembly", "PAX — sliding doors", "+$70", "per pair · two-person job", ""],
     ["Furniture Assembly", "PAX — drawers & interior organizers", "+$12", "each", ""],
     ["Furniture Assembly", "Outdoor furniture / grill / playset", "from $99", "playsets quoted by size", ""],
-    ["Furniture Assembly", "Multi-station home gym assembly", "from $199", "two-person crew · quoted from photos", ""],
+    ["Furniture Assembly", "Fitness equipment assembly — small (bike, elliptical, rower, simple treadmill)", "from $129", "one person", ""],
+    ["Furniture Assembly", "Fitness equipment assembly — medium (incline treadmill, weight bench & rack, larger machines)", "from $169", "quoted from photos", ""],
+    ["Furniture Assembly", "Multi-station home gym assembly", "from $199", "two-person crew · quoted from photos · very large setups quoted individually", ""],
     ["Doors & Trim", "Fix a sticking door", "from $79", "", ""],
     ["Doors & Trim", "Replace handle or deadbolt", "from $49", "per door · hardware by you", ""],
     ["Doors & Trim", "Smart lock install", "from $79", "", ""],
@@ -967,9 +975,9 @@ const DEFAULTS = {
     ["Haul-Away & Debris", "Job debris removal", "not offered", "job debris is bagged & left on site — removal is the customer's responsibility", ""],
     ["Hourly & Visits", "Service call (minimum)", "$120", "includes first 2 hours of labor", ""],
     ["Hourly & Visits", "Each additional hour", "$65 / hr", "", ""],
-    ["Hourly & Visits", "Half day — 4 hours", "$250", "great for punch lists", ""],
-    ["Hourly & Visits", "Full day — 8 hours", "$499", "", ""],
-    ["Hourly & Visits", "Material pickup", "at cost + $25", "receipts provided", ""],
+    ["Hourly & Visits", "Half day — 4 hours", "$299", "great for punch lists", ""],
+    ["Hourly & Visits", "Full day — 8 hours", "$549", "", ""],
+    ["Hourly & Visits", "Material pickup", "at cost + $25", "small items only · receipts provided", ""],
     ["Hourly & Visits", "Outside our service area", "+$25", "trip fee", ""],
     ["Hourly & Visits", "On-site estimate visit", "$65", "credited in full if you book within 30 days · photo estimates are free", ""],
     ["Hourly & Visits", "Second pair of hands (helper)", "+$60", "covers the first 2 hours · then +$35 / hr", ""]
@@ -989,7 +997,13 @@ const GALLERY = [
   { cat:"Tile & Bath", title:"Bathroom waterproofing before tile — done right", img:"images/work-07.jpg" },
   { cat:"Tile & Bath", title:"Tile work around the tub", img:"images/work-08.jpg" },
   { cat:"Tile & Bath", title:"Tile detail — clean edges and tight joints", img:"images/work-09.jpg" },
-  { cat:"Tile & Bath", title:"Custom tile work — concealed-frame enclosure", img:"images/work-10.jpg" }
+  { cat:"Tile & Bath", title:"Custom tile work — concealed-frame enclosure", img:"images/work-10.jpg" },
+  { cat:"Picture Hanging", title:"Large framed print — hung level", place:"Leander", before:"images/work-12.jpg", after:"images/work-13.jpg" },
+  { cat:"Tile & Bath", title:"Canvas art hung in the bathroom", place:"Leander", before:"images/work-14.jpg", after:"images/work-15.jpg" },
+  { cat:"Picture Hanging", title:"Oversized framed print — hallway", place:"Leander", img:"images/work-11.jpg" },
+  { cat:"Tile & Bath", title:"Towel bars installed", place:"Leander", img:"images/work-16.jpg" },
+  { cat:"Plumbing", title:"Toilet installation — new flange & wax ring", before:"images/work-17.jpg", after:"images/work-18.jpg" },
+  { cat:"Furniture Assembly", title:"Twin-over-full bunk bed assembly", before:"images/work-19.jpg", after:"images/work-20.jpg" }
 ];
 
 /* ---------- helpers ---------- */
@@ -1010,6 +1024,8 @@ function applySettings(S) {
   $('[data-copy="zelle"]').textContent = S.zelle;
   $('[data-copy="venmo"]').textContent = '@' + String(S.venmo).replace(/^@/,'');
   $('#venmoBtn').href = 'https://venmo.com/u/' + encodeURIComponent(String(S.venmo).replace(/^@/,''));
+  $('[data-copy="cashapp"]').textContent = '$' + String(S.cashapp || '').replace(/^\$/,'');
+  $('#cashappBtn').href = 'https://cash.app/$' + encodeURIComponent(String(S.cashapp || '').replace(/^\$/,''));
   const w = $('#walletBtn'); w.href = S.apple_pay_link || '#'; w.dataset.off = S.apple_pay_link ? '' : '1';
   // prices notes
   $('#referralBox').style.display = S.referral_amount ? '' : 'none';
@@ -1108,7 +1124,7 @@ if (!CONFIG.sheetUrl.startsWith('PASTE')) {
 }
 
 /* ----- payments ----- */
-$('#walletBtn').addEventListener('click', e => { if ($('#walletBtn').dataset.off) { e.preventDefault(); alert('Apple Pay / Google Pay is being set up. Please use Zelle, Venmo, cash or check for now.'); } });
+$('#walletBtn').addEventListener('click', e => { if ($('#walletBtn').dataset.off) { e.preventDefault(); alert('Apple Pay / Google Pay is being set up. Please use Zelle, Venmo, Cash App, cash or check for now.'); } });
 $$('.copy').forEach(el => el.addEventListener('click', () => {
   const t = el.textContent; navigator.clipboard && navigator.clipboard.writeText(t.replace(/^@/,''));
   el.textContent = 'Copied ✓'; setTimeout(() => el.textContent = t, 1200);
