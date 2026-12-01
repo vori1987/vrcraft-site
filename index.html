@@ -82,6 +82,7 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 nav.links{display:flex;gap:20px;font-weight:500;font-size:.95rem;white-space:nowrap}
 .logo small{white-space:nowrap}
 .nav-cta .btn{white-space:nowrap}
+.nav-cta .phone-link{white-space:nowrap;flex-shrink:0}
 @media (max-width:1320px){.nav-cta .phone-link{display:none}}
 nav.links a:hover{color:var(--copper)}
 .nav-cta{display:flex;gap:12px;align-items:center;margin-left:16px}
@@ -105,6 +106,7 @@ nav.links a:hover{color:var(--copper)}
 .hero h1 em{font-style:normal;color:var(--copper)}
 .hero p.lead{font-size:1.15rem;color:#c9d1da;max-width:540px;margin-bottom:34px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-actions .btn{flex:1 1 230px;max-width:340px}
 .hero-badges{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap;color:#c9d1da;font-size:.92rem}
 .hero-badges span{display:flex;align-items:center;gap:8px}
 .hero-badges svg{color:var(--copper)}
@@ -266,6 +268,7 @@ nav.links a:hover{color:var(--copper)}
 .avatar{width:42px;height:42px;border-radius:50%;background:var(--copper);display:grid;place-items:center;font-weight:700}
 .who small{display:block;color:#9aa5b1}
 .reviews-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.reviews-cta .btn{flex:1 1 230px;max-width:340px}
 @media (max-width:900px){.reviews{grid-template-columns:1fr}}
 
 /* ---------- Service area ---------- */
@@ -460,7 +463,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
       <a href="#estimate">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a class="phone-link" href="#" data-sms style="font-weight:600"><span data-s="phone">(512) 000-0000</span></a>
+      <a class="phone-link" href="#" data-sms style="font-weight:600"><svg class="i"><use href="#i-msg"/></svg>Text us</a>
       <a href="#estimate" class="btn btn-primary">Free Estimate</a>
       <button class="burger" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
