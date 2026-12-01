@@ -348,6 +348,8 @@ form.est .btn{grid-column:1/-1}
 .band h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:12px}
 .band p{opacity:.9;margin-bottom:26px}
 .band .btn-dark{margin:0 6px}
+.band-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:720px;margin:0 auto}
+.band-btns .btn{flex:1 1 250px;max-width:350px;margin:0}
 footer{background:var(--ink);color:#aeb8c3;padding:60px 0 28px;font-size:.93rem}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
 footer h4{color:#fff;margin-bottom:14px;font-size:1rem}
@@ -824,8 +826,10 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   <div class="wrap">
     <h2>Got a list of small jobs piling up?</h2>
     <p>Book a few hours and we'll get through it in one visit.</p>
+    <div class="band-btns">
     <a href="#estimate" class="btn btn-dark">Get a Free Estimate</a>
     <a href="#" data-sms class="btn btn-ghost">Text us <span data-s="phone">(512) 000-0000</span></a>
+    </div>
   </div>
 </section>
 
@@ -839,7 +843,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
       </div>
       <div><h4>Services</h4><ul><li><a href="#services">Drywall</a></li><li><a href="#services">Painting</a></li><li><a href="#services">Mounting</a></li><li><a href="#services">Carpentry</a></li><li><a href="#services">Outdoor repairs</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#work">Our work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#area">Service area</a></li><li><a href="#estimate">Free estimate</a></li><li><a href="#pay">Pay online</a></li><li><a href="#faq">Policies &amp; FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="#" data-sms><span data-s="phone">(512) 000-0000</span></a></li><li><a href="#" data-mail><span data-s="email">YOUR_EMAIL@example.com</span></a></li><li>Cedar Park, TX</li><li><span data-s="hours">Mon–Sat 8am–6pm</span></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#" data-sms><span data-s="phone">(512) 000-0000</span></a> <span style="opacity:.75">(text only)</span></li><li><a href="#" data-mail><span data-s="email">YOUR_EMAIL@example.com</span></a></li><li>Cedar Park, TX</li><li><span data-s="hours">Mon–Sat 8am–6pm</span></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr"></span> vrCraft Handyman. All rights reserved.</span><span>Cedar Park · Leander · Round Rock · Georgetown · Pflugerville</span></div>
   </div>
@@ -867,7 +871,7 @@ const DEFAULTS = {
     email: "YOUR_EMAIL@example.com",
     hours: "Mon–Sat 8am–6pm",
     zelle: "YOUR_ZELLE_PHONE_OR_EMAIL",
-    venmo: "your-venmo-username",
+    venmo: "",
     cashapp: "VovaNin",
     deposit: "$50",
     check_name: "Volodymyr Riabokon",
@@ -1022,8 +1026,14 @@ function applySettings(S) {
   $('#checkName').textContent = S.check_name;
   $('#depPolicy').textContent = S.deposit_policy;
   $('[data-copy="zelle"]').textContent = S.zelle;
-  $('[data-copy="venmo"]').textContent = '@' + String(S.venmo).replace(/^@/,'');
-  $('#venmoBtn').href = 'https://venmo.com/u/' + encodeURIComponent(String(S.venmo).replace(/^@/,''));
+  const venmo = String(S.venmo || '').replace(/^@/,'').trim();
+  const venmoOn = !!venmo && venmo.toLowerCase() !== 'your-venmo-username';
+  $('[data-copy="venmo"]').closest('div').style.display = venmoOn ? '' : 'none';
+  $('#venmoBtn').style.display = venmoOn ? '' : 'none';
+  if (venmoOn) {
+    $('[data-copy="venmo"]').textContent = '@' + venmo;
+    $('#venmoBtn').href = 'https://venmo.com/u/' + encodeURIComponent(venmo);
+  }
   $('[data-copy="cashapp"]').textContent = '$' + String(S.cashapp || '').replace(/^\$/,'');
   $('#cashappBtn').href = 'https://cash.app/$' + encodeURIComponent(String(S.cashapp || '').replace(/^\$/,''));
   const w = $('#walletBtn'); w.href = S.apple_pay_link || '#'; w.dataset.off = S.apple_pay_link ? '' : '1';
