@@ -238,7 +238,7 @@ nav.links a:hover{color:var(--copper)}
 .about>*{min-width:0}
 .about-photo{position:relative}
 .about-photo img,.about-ph{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--copper),var(--shadow)}
-.about-photo::after{content:"Owner · Cedar Park";position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:var(--ink);color:#fff;font:600 12px/1 Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:9px 14px;border-radius:30px;white-space:nowrap}
+.about-photo::after{content:"Owner · Cedar Park";position:absolute;left:50%;bottom:6%;transform:translateX(-50%);background:var(--ink);color:#fff;font:600 12px/1 Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:9px 14px;border-radius:30px;white-space:nowrap}
 .about-ph{display:grid;place-items:center;background:var(--ink);color:var(--copper);font-family:Archivo;font-weight:900;font-size:8rem}
 .about-h{font-size:clamp(2rem,4vw,2.8rem);margin:12px 0 18px;font-weight:800}
 .about-h em{font-style:normal;color:var(--copper)}
@@ -246,7 +246,7 @@ nav.links a:hover{color:var(--copper)}
 .about-list{list-style:none;display:grid;gap:12px;margin-top:18px}
 .about-list li{display:flex;gap:12px}
 .about-list svg{color:var(--copper);margin-top:3px}
-@media (max-width:860px){.about{grid-template-columns:1fr;gap:28px}.about-photo{max-width:280px}}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:28px}.about-photo{max-width:280px}.about-photo::after{font-size:10px;letter-spacing:1.2px;padding:7px 11px;bottom:10%}}
 /* ---------- Process ---------- */
 .process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
 .process div{padding:28px 24px;border-top:3px solid var(--copper);background:var(--paper);border-radius:0 0 var(--radius) var(--radius)}
@@ -748,13 +748,13 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     <div class="section-head reveal">
       <span class="eyebrow">Payments</span>
       <h2>Easy ways to pay</h2>
-      <p>Reserve your date with a deposit through Zelle, Venmo or Cash App. Pay the balance when the job is done — by Apple Pay, Google Pay, Zelle, Venmo, Cash App or cash. Checks are accepted from repeat clients only.</p>
+      <p>Reserve your date with a deposit through Zelle or Cash App. Pay the balance when the job is done — by Apple Pay, Google Pay, Zelle, Cash App or cash. Checks are accepted from repeat clients only.</p>
     </div>
     <div class="pay-grid">
       <div class="pay main reveal">
         <h3>Reserve with a deposit</h3>
         <div class="amt" id="depAmt">$50</div>
-        <p>Send by Zelle, Venmo or Cash App to lock in your date. Please add your <b style="color:#fff">name + job address</b> in the memo.</p>
+        <p>Send by Zelle or Cash App to lock in your date. Please add your <b style="color:#fff">name + job address</b> in the memo.</p>
         <div class="alt-pay dark">
           <div><b>Zelle</b><span class="copy" data-copy="zelle"></span></div>
           <div><b>Venmo</b><span class="copy" data-copy="venmo"></span></div>
@@ -783,7 +783,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
         <ul>
           <li><svg class="i"><use href="#i-check"/></svg>Checks (repeat clients only) payable to <b id="checkName">vrCraft</b></li>
           <li><svg class="i"><use href="#i-check"/></svg>Receipt provided on request</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Zelle / Venmo / Cash App also fine for the balance</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Zelle / Cash App also fine for the balance</li>
         </ul>
       </div>
     </div>
@@ -809,7 +809,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     <div class="faq reveal">
       <details open><summary>Is your work guaranteed?</summary><p>Yes. Every job comes with a <span data-s="guarantee_days">30</span>-day workmanship guarantee. If something we did isn't right, we come back and fix it at no charge. (Materials and products follow their manufacturer's warranty.)</p></details>
       <details><summary>Are you insured?</summary><p>Yes, vrCraft is fully insured. A certificate of insurance is available on request — handy for HOAs and property managers.</p></details>
-      <details><summary>How does the deposit work?</summary><p>We ask for a <span data-s="deposit">$50</span> deposit by Zelle, Venmo or Cash App to reserve your date — for any job, big or small. It's credited in full to your final invoice.</p></details>
+      <details><summary>How does the deposit work?</summary><p>We ask for a <span data-s="deposit">$50</span> deposit by Zelle or Cash App to reserve your date — for any job, big or small. It's credited in full to your final invoice.</p></details>
       <details><summary>What if I need to cancel or reschedule?</summary><p>No problem — just give us at least <span data-s="cancel_notice">24 hours</span> notice. Same-day cancellations or no-access on arrival may be charged a <span data-s="cancel_fee">$50</span> trip fee.</p></details>
       <details><summary>Do you haul away old materials?</summary><p>No — we don't offer haul-away. Old materials and job debris are bagged and left neatly on site, and removal is the customer's responsibility. A local junk-removal service or your regular trash pickup works well for most jobs.</p></details>
       <details><summary>Do you do electrical, plumbing or HVAC?</summary><p>We take on handyman work that doesn't require a state trade license — including most smart-home installs: video doorbells, smart locks and thermostats on battery or existing wiring. For licensed electrical, plumbing or HVAC work we'll gladly refer you to a licensed pro we trust.</p></details>
@@ -868,9 +868,9 @@ const CONFIG = {
 const DEFAULTS = {
   settings: {
     phone: "(512) 744-7003",
-    email: "YOUR_EMAIL@example.com",
+    email: "different.usa.things@gmail.com",
     hours: "Mon–Sat 8am–6pm",
-    zelle: "YOUR_ZELLE_PHONE_OR_EMAIL",
+    zelle: "(512) 744-7003",
     venmo: "",
     cashapp: "VovaNin",
     deposit: "$50",
@@ -1030,6 +1030,7 @@ function applySettings(S) {
   const venmoOn = !!venmo && venmo.toLowerCase() !== 'your-venmo-username';
   $('[data-copy="venmo"]').closest('div').style.display = venmoOn ? '' : 'none';
   $('#venmoBtn').style.display = venmoOn ? '' : 'none';
+  $$('.m').forEach(function (el) { if (el.textContent.trim() === 'Venmo') el.style.display = venmoOn ? '' : 'none'; });
   if (venmoOn) {
     $('[data-copy="venmo"]').textContent = '@' + venmo;
     $('#venmoBtn').href = 'https://venmo.com/u/' + encodeURIComponent(venmo);
@@ -1134,7 +1135,7 @@ if (!CONFIG.sheetUrl.startsWith('PASTE')) {
 }
 
 /* ----- payments ----- */
-$('#walletBtn').addEventListener('click', e => { if ($('#walletBtn').dataset.off) { e.preventDefault(); alert('Apple Pay / Google Pay is being set up. Please use Zelle, Venmo, Cash App, cash or check for now.'); } });
+$('#walletBtn').addEventListener('click', e => { if ($('#walletBtn').dataset.off) { e.preventDefault(); alert('Apple Pay / Google Pay is being set up. Please use Zelle, Cash App, cash or check for now.'); } });
 $$('.copy').forEach(el => el.addEventListener('click', () => {
   const t = el.textContent; navigator.clipboard && navigator.clipboard.writeText(t.replace(/^@/,''));
   el.textContent = 'Copied ✓'; setTimeout(() => el.textContent = t, 1200);
@@ -1167,7 +1168,7 @@ function drawZones() {
   if (!window.L || !document.getElementById('map')) return;
   if (!map) {
     map = L.map('map', { scrollWheelZoom: false }).setView([30.53, -97.72], 10);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors' }).addTo(map);
   }
   if (zoneLayer) zoneLayer.remove();
   const feats = ZONES.features.filter(f => served(f.properties.zip));
