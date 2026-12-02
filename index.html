@@ -615,9 +615,11 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 
     <div class="min-note reveal"><b id="minCharge">$120</b><span id="minText">minimum service call — includes the first 2 hours of labor. Bundle small jobs into one visit and save.</span></div>
     <div class="min-note reveal" style="background:#fff4ec;color:var(--ink);border:1px solid #f1cdb5"><b>🚛</b><span style="color:var(--ink)"><strong>Haul-away is not included.</strong> Old materials and job debris (old cabinets, flooring, fencing, etc.) are bagged and left on site — removal is the customer's responsibility. For larger cleanouts, a local junk-removal service or a dumpster rental works well.</span></div>
-    <div class="plist" id="priceList"></div>
+    <div class="min-note reveal"><b>Materials</b><span>Prices are for labor. You provide the main materials (TV mount, fixtures, toilet, boards, posts, paint). Small consumables — screws, anchors, caulk, patch compound, wax ring — are included. Need us to pick up materials? At cost + $25, receipts provided.</span></div>
+<div class="plist" id="priceList"></div>
+<div class="min-note reveal"><b>Reserved days</b><span>Hourly visits fit around other appointments, so longer jobs may need a second visit — a follow-up visit is billed as a new service call. A reserved half or full day guarantees uninterrupted time at your home. Reserved days are held with a $50 deposit, credited in full. Supply runs are included in a reserved day; the parts and materials themselves are billed at cost, with receipts.</span></div>
     <p class="fine">VR Craft is fully insured. We take on handyman work that does not require a state trade license; for licensed electrical, plumbing or HVAC work we're happy to refer you to a licensed pro. Fixture-type jobs — ceiling fans, light fixtures, thermostats, doorbells, toilets, garbage disposals and dishwashers — are replacement only, on existing wiring and plumbing: no new circuits, pipes or panel work.</p>
-    <p class="fine" id="priceFine">Prices are starting estimates for labor in our service area. Materials are extra unless noted. Final price is confirmed in writing before work starts.</p>
+    <p class="fine" id="priceFine">Prices are starting estimates for labor in our service area. Final price is confirmed in writing before work starts.</p>
   </div>
 </section>
 
@@ -937,7 +939,7 @@ const DEFAULTS = {
     cancel_notice: "24 hours",
     cancel_fee: "$50",
     referral_amount: "$25",
-    price_note: "Prices are starting estimates for labor in our service area. Materials are extra unless noted. Final price is confirmed in writing before work starts."
+    price_note: "Prices are starting estimates for labor in our service area. Final price is confirmed in writing before work starts."
   },
   zips: [
     ["78613","Cedar Park"], ["78641","Leander"],
@@ -980,9 +982,9 @@ const DEFAULTS = {
     ["Peel & Stick Tile", "Peel & stick wallpaper (accent wall)", "from $3 / sq ft", "minimum $199", ""],
     ["Fence & Deck", "Fence picket replacement", "from $12 / picket", "service minimum applies", ""],
     ["Fence & Deck", "Fence rail (2×4) replacement", "from $45 / rail", "", ""],
-    ["Fence & Deck", "Fence post replacement", "from $149 / post", "set in concrete", ""],
+    ["Fence & Deck", "Fence post replacement", "from $179 / post", "set in concrete", ""],
     ["Fence & Deck", "Gate repair / re-hang / new latch", "from $119", "", ""],
-    ["Fence & Deck", "Deck board replacement", "from $15 / board", "boards up to 12 ft", ""],
+    ["Fence & Deck", "Deck board replacement", "from $25 / board", "boards up to 12 ft", ""],
     ["Fence & Deck", "Deck or stair railing repair", "from $129", "", ""],
     ["Fence & Deck", "Deck / fence staining & sealing", "from $1.25 / sq ft", "minimum $299", ""],
     ["Fence & Deck", "Pressure washing (deck, patio, fence)", "from $149", "", ""],
@@ -997,7 +999,7 @@ const DEFAULTS = {
     ["Hanging & Decor", "Each additional item", "+$20", "same visit", ""],
     ["Hanging & Decor", "Gallery wall (up to 6 frames)", "from $129", "", ""],
     ["Hanging & Decor", "Curtain rod or blinds", "$45", "per window", ""],
-    ["Hanging & Decor", "Accent wall — board & batten / shiplap", "from $399", "per wall · materials extra", ""],
+    ["Hanging & Decor", "Accent wall — board & batten / shiplap", "from $499", "per wall · materials extra", ""],
     ["Hanging & Decor", "Closet shelving / organizer install", "from $149", "", ""],
     ["Kitchen & Bath Touch-ups", "Cabinet knobs & pulls install", "from $3 / piece", "minimum $99", ""],
     ["Kitchen & Bath Touch-ups", "Adjust or fix cabinet doors", "from $79", "", ""],
@@ -1006,7 +1008,7 @@ const DEFAULTS = {
     ["Kitchen & Bath Touch-ups", "Recaulk tub or shower", "from $149", "", ""],
     ["Kitchen & Bath Touch-ups", "Recaulk kitchen counter / backsplash", "from $99", "", ""],
     ["Kitchen & Bath Touch-ups", "Dishwasher installation", "from $139", "built-in, under-counter", ""],
-    ["Kitchen & Bath Touch-ups", "Garbage disposal replacement", "from $109", "", ""],
+    ["Kitchen & Bath Touch-ups", "Garbage disposal replacement", "from $139", "", ""],
     ["Kitchen & Bath Touch-ups", "Toilet replacement", "from $199", "your toilet · new wax ring & supply line · base caulked", ""],
     ["Kitchen & Bath Touch-ups", "Flange repair (repair ring)", "+$69", "if the flange is damaged or sits below floor level", ""],
     ["Furniture Assembly", "Small item (nightstand, chair)", "from $49", "", ""],
@@ -1024,19 +1026,19 @@ const DEFAULTS = {
     ["Doors & Trim", "Replace handle or deadbolt", "from $49", "per door · hardware by you", ""],
     ["Doors & Trim", "Smart lock install", "from $79", "", ""],
     ["Doors & Trim", "Baseboard / trim install", "from $4 / ln ft", "minimum $199", ""],
-    ["Doors & Trim", "Replace interior door (pre-hung)", "from $229", "door by you", ""],
+    ["Doors & Trim", "Replace interior door (pre-hung)", "from $269", "door by you", ""],
     ["Safety & Childproofing", "Baby gates install", "from $59", "per gate", ""],
     ["Safety & Childproofing", "Cabinet locks & furniture anchors", "from $99", "up to 10 pieces", ""],
     ["Safety & Childproofing", "Smoke / CO detector swap (battery)", "from $29", "per unit", ""],
     ["Haul-Away & Debris", "Job debris removal", "not offered", "job debris is bagged & left on site — removal is the customer's responsibility", ""],
-    ["Hourly & Visits", "Service call (minimum)", "$120", "includes first 2 hours of labor", ""],
-    ["Hourly & Visits", "Each additional hour", "$65 / hr", "", ""],
-    ["Hourly & Visits", "Half day — 4 hours", "$299", "great for punch lists", ""],
-    ["Hourly & Visits", "Full day — 8 hours", "$549", "", ""],
+    ["Hourly & Visits", "Service call (minimum)", "$120", "includes the first 2 hours · scheduled between other jobs", ""],
+    ["Hourly & Visits", "Each additional hour", "$65 / hr", "if time allows that day; otherwise we finish on a follow-up visit", ""],
+    ["Hourly & Visits", "Half day — reserved for you", "$299", "up to 4 hours held only for your home · no rushing, no return trip · one supply run included", ""],
+    ["Hourly & Visits", "Full day — reserved for you", "$549", "up to 8 hours held only for your home · best for punch lists & small projects · supply runs included", ""],
     ["Hourly & Visits", "Material pickup", "at cost + $25", "small items only · receipts provided", ""],
     ["Hourly & Visits", "Outside our service area", "+$25", "trip fee", ""],
     ["Hourly & Visits", "On-site estimate visit", "$65", "credited in full if you book within 30 days · photo estimates are free", ""],
-    ["Hourly & Visits", "Second pair of hands (helper)", "+$60", "covers the first 2 hours · then +$35 / hr", ""]
+    ["Hourly & Visits", "Second pair of hands (helper)", "+$90", "covers the first 2 hours · then +$45 / hr", ""]
   ]
 };
 
