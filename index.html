@@ -41,7 +41,7 @@ img{max-width:100%;display:block}
 .section-head h2{font-size:clamp(2rem,4vw,2.9rem);margin:12px 0 14px;font-weight:800}
 .section-head p{color:var(--muted);font-size:1.05rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:10px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
-.btn-primary{background:var(--copper);color:#fff}
+.btn-primary{background:var(--copper-dk);color:#fff}
 .btn-primary:hover{background:var(--copper-dk);transform:translateY(-2px)}
 .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
 .btn-ghost:hover{background:rgba(255,255,255,.08)}
@@ -121,7 +121,7 @@ nav.links a:hover{color:var(--copper)}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr;padding-top:60px;padding-bottom:70px}}
 
 /* ---------- Trust strip ---------- */
-.strip{background:var(--copper);color:#fff}
+.strip{background:var(--copper-dk);color:#fff}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px}
 .strip div{display:flex;align-items:center;gap:12px;font-weight:600}
 .strip a.strip-link{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px}
@@ -416,7 +416,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     "addressCountry": "US"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 30.5052, "longitude": -97.8203 },
-  "areaServed": ["Cedar Park", "Leander", "Round Rock", "Pflugerville", "Georgetown", "Liberty Hill"],
+  "areaServed": ["Cedar Park", "Leander", "Round Rock", "Pflugerville", "Georgetown", "Liberty Hill", "Lago Vista", "Wells Branch"],
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -429,7 +429,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     "itemListElement": [
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Drywall repair"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "TV mounting"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceiling fan installation"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceiling fan replacement"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Furniture assembly"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior painting"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Door and trim repair"}}
@@ -440,7 +440,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 </head>
 <body>
 <!-- Page loader: appears only if loading takes longer than ~0.35s -->
-<div id="vr-loader" role="status" aria-live="polite" aria-label="Loading vrCraft">
+<div id="vr-loader" role="status" aria-live="polite" aria-label="Loading VR Craft">
   <div class="vrl-box">
     <div class="vrl-word">vr<b>Craft</b></div>
     <div class="vrl-level" aria-hidden="true"><div class="vrl-vial"><span class="vrl-bubble"></span></div></div>
@@ -516,6 +516,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     </div>
   </div>
 </header>
+<main>
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
@@ -613,7 +614,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     <div class="min-note reveal"><b id="minCharge">$120</b><span id="minText">minimum service call — includes the first 2 hours of labor. Bundle small jobs into one visit and save.</span></div>
     <div class="min-note reveal" style="background:#fff4ec;color:var(--ink);border:1px solid #f1cdb5"><b>🚛</b><span style="color:var(--ink)"><strong>Haul-away is not included.</strong> Old materials and job debris (old cabinets, flooring, fencing, etc.) are bagged and left on site — removal is the customer's responsibility. For larger cleanouts, a local junk-removal service or a dumpster rental works well.</span></div>
     <div class="plist" id="priceList"></div>
-    <p class="fine">vrCraft is fully insured. We take on handyman work that does not require a state trade license; for licensed electrical, plumbing or HVAC work we're happy to refer you to a licensed pro.</p>
+    <p class="fine">VR Craft is fully insured. We take on handyman work that does not require a state trade license; for licensed electrical, plumbing or HVAC work we're happy to refer you to a licensed pro. Fixture-type jobs — ceiling fans, light fixtures, thermostats, doorbells, toilets, garbage disposals and dishwashers — are replacement only, on existing wiring and plumbing: no new circuits, pipes or panel work.</p>
     <p class="fine" id="priceFine">Prices are starting estimates for labor in our service area. Materials are extra unless noted. Final price is confirmed in writing before work starts.</p>
   </div>
 </section>
@@ -640,12 +641,12 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 <section class="section about-bg" id="about">
   <div class="wrap about">
     <div class="about-photo reveal">
-      <img src="images/vova.webp" width="800" height="800" loading="lazy" alt="Vova, owner of vrCraft, in his workshop" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'about-ph',textContent:'V'}))">
+      <img src="images/vova.webp" width="800" height="800" loading="lazy" alt="Vova, owner of VR Craft, in his workshop" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'about-ph',textContent:'V'}))">
     </div>
     <div class="reveal">
       <span class="eyebrow">About</span>
       <h2 class="about-h">A small family business. <em>Real people, local work.</em></h2>
-      <p>Hi, I'm Vova — the owner of vrCraft. It's a family business: my wife handles scheduling and your questions, and I do the work myself. We live in Cedar Park and work across Leander, Round Rock, Georgetown and Pflugerville.</p>
+      <p>Hi, I'm Vova — the owner of VR Craft. It's a family business: my wife handles scheduling and your questions, and I do the work myself. We live in Cedar Park and work across Leander, Round Rock, Georgetown and Pflugerville.</p>
       <p>I hold two master's degrees in construction engineering, and I've spent 13 years in IT as a quality-assurance engineer — a job that's all about checking every detail. I bring both to your home: measure twice, use the right anchors and materials, test the result, and leave work that lasts.</p>
       <ul class="about-list">
         <li><svg class="i"><use href="#i-check"/></svg><span><b>Family-run, not a call center</b> — the same small team from your first message to the final walkthrough, and you always know who's coming to your home.</span></li>
@@ -746,20 +747,20 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     <form class="est reveal" id="estForm" novalidate>
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-      <div class="f"><label>Full name <span>*</span></label><input name="Name" required></div>
-      <div class="f"><label>Phone <span>*</span></label><input name="Phone" type="tel" required></div>
-      <div class="f"><label>Email <span>*</span></label><input name="email" type="email" required></div>
-      <div class="f"><label>ZIP code <span>*</span></label><input name="ZIP" inputmode="numeric" maxlength="5" required></div>
-      <div class="f full"><label>Type of work</label>
-        <select name="Service">
+      <div class="f"><label for="fName">Full name <span>*</span></label><input id="fName" name="Name" required></div>
+      <div class="f"><label for="fPhone">Phone <span>*</span></label><input id="fPhone" name="Phone" type="tel" required></div>
+      <div class="f"><label for="fEmail">Email <span>*</span></label><input id="fEmail" name="email" type="email" required></div>
+      <div class="f"><label for="fZip">ZIP code <span>*</span></label><input id="fZip" name="ZIP" inputmode="numeric" maxlength="5" required></div>
+      <div class="f full"><label for="fService">Type of work</label>
+        <select id="fService" name="Service">
           <option>Drywall repair</option><option>Painting</option><option>TV / wall mounting</option>
           <option>Doors &amp; trim</option><option>Fence / deck repair</option><option>Furniture assembly</option>
           <option>Fixture swap</option><option>Several small jobs (punch list)</option><option>Remodeling / bigger project</option><option>Other</option>
         </select>
       </div>
-      <div class="f full"><label>Describe the job <span>*</span></label><textarea name="Details" required placeholder="What needs to be done? Rough size and materials.&#10;Work conditions: how high is it (ladder / ceiling / 2nd story / roof)? Indoors or outside? Tight space, hot attic, noise limits (HOA, working from home), pets, gate code, parking — anything we should know."></textarea></div>
+      <div class="f full"><label for="fDetails">Describe the job <span>*</span></label><textarea id="fDetails" name="Details" required placeholder="What needs to be done? Rough size and materials.&#10;Work conditions: how high is it (ladder / ceiling / 2nd story / roof)? Indoors or outside? Tight space, hot attic, noise limits (HOA, working from home), pets, gate code, parking — anything we should know."></textarea></div>
       <div class="f full">
-        <label>Photos (up to 5)</label>
+        <label for="photos">Photos (up to 5)</label>
         <label class="drop" id="drop">
           <svg><use href="#i-camera"/></svg>
           <div><b>Tap to add photos</b> or drag them here</div>
@@ -768,17 +769,17 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
         </label>
         <div class="previews" id="previews"></div>
       </div>
-      <div class="f"><label>When do you need it?</label>
-        <select name="Timing"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>Flexible</option></select>
+      <div class="f"><label for="fTiming">When do you need it?</label>
+        <select id="fTiming" name="Timing"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>Flexible</option></select>
       </div>
-      <div class="f"><label>How high is the work?</label>
-        <select name="Work_height"><option>Floor / within reach</option><option>Step ladder (up to 8 ft)</option><option>Tall ladder (8–12 ft, high ceiling)</option><option>Over 12 ft / stairwell / 2nd story outside</option><option>Roof or attic</option><option>Not sure — see photos</option></select>
+      <div class="f"><label for="fHeight">How high is the work?</label>
+        <select id="fHeight" name="Work_height"><option>Floor / within reach</option><option>Step ladder (up to 8 ft)</option><option>Tall ladder (8–12 ft, high ceiling)</option><option>Over 12 ft / stairwell / 2nd story outside</option><option>Roof or attic</option><option>Not sure — see photos</option></select>
       </div>
-      <div class="f"><label>Old materials &amp; debris</label>
-        <select name="Haul_away"><option>Bag &amp; leave on site (standard)</option><option>I'll arrange removal myself</option><option>Not sure yet</option></select>
+      <div class="f"><label for="fDebris">Old materials &amp; debris</label>
+        <select id="fDebris" name="Haul_away"><option>Bag &amp; leave on site (standard)</option><option>I'll arrange removal myself</option><option>Not sure yet</option></select>
       </div>
-      <div class="f"><label>Best way to reach you</label>
-        <select name="Contact_by"><option>Text</option><option>Phone call</option><option>Email</option></select>
+      <div class="f"><label for="fContact">Best way to reach you</label>
+        <select id="fContact" name="Contact_by"><option>Text</option><option>Phone call</option><option>Email</option></select>
       </div>
       <button class="btn btn-primary" type="submit" id="sendBtn"><svg class="i"><use href="#i-mail"/></svg>Send My Estimate Request</button>
       <div class="form-status" id="formStatus"></div>
@@ -829,7 +830,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
         <h3>Cash or check</h3>
         <p>Prefer to pay in person? Pay on completion after the final walkthrough.</p>
         <ul>
-          <li><svg class="i"><use href="#i-check"/></svg>Checks (repeat clients only) payable to <b id="checkName">vrCraft</b></li>
+          <li><svg class="i"><use href="#i-check"/></svg>Checks (repeat clients only) payable to <b id="checkName">VR Craft</b></li>
           <li><svg class="i"><use href="#i-check"/></svg>Receipt provided on request</li>
           <li><svg class="i"><use href="#i-check"/></svg>Zelle / Cash App also fine for the balance</li>
         </ul>
@@ -856,7 +857,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     </div>
     <div class="faq reveal">
       <details open><summary>Is your work guaranteed?</summary><p>Yes. Every job comes with a <span data-s="guarantee_days">30</span>-day workmanship guarantee. If something we did isn't right, we come back and fix it at no charge. (Materials and products follow their manufacturer's warranty.)</p></details>
-      <details><summary>Are you insured?</summary><p>Yes, vrCraft is fully insured. A certificate of insurance is available on request — handy for HOAs and property managers.</p></details>
+      <details><summary>Are you insured?</summary><p>Yes, VR Craft is fully insured. A certificate of insurance is available on request — handy for HOAs and property managers.</p></details>
       <details><summary>How does the deposit work?</summary><p>We ask for a <span data-s="deposit">$50</span> deposit by Zelle or Cash App to reserve your date — for any job, big or small. It's credited in full to your final invoice.</p></details>
       <details><summary>What if I need to cancel or reschedule?</summary><p>No problem — just give us at least <span data-s="cancel_notice">24 hours</span> notice. Same-day cancellations or no-access on arrival may be charged a <span data-s="cancel_fee">$50</span> trip fee.</p></details>
       <details><summary>Do you haul away old materials?</summary><p>No — we don't offer haul-away. Old materials and job debris are bagged and left neatly on site, and removal is the customer's responsibility. A local junk-removal service or your regular trash pickup works well for most jobs.</p></details>
@@ -882,6 +883,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 </section>
 
 <!-- ============ FOOTER ============ -->
+</main>
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -893,7 +895,7 @@ form.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
       <div><h4>Company</h4><ul><li><a href="#work">Our work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#area">Service area</a></li><li><a href="#estimate">Free estimate</a></li><li><a href="#pay">Pay online</a></li><li><a href="#faq">Policies &amp; FAQ</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#" data-sms><span data-s="phone">(512) 000-0000</span></a> <span style="opacity:.75">(text only)</span></li><li><a href="#" data-mail><span data-s="email">YOUR_EMAIL@example.com</span></a></li><li>Cedar Park, TX</li><li><span data-s="hours">Mon–Sat 8am–6pm</span></li></ul></div>
     </div>
-    <div class="legal"><span>© <span id="yr"></span> vrCraft Handyman. All rights reserved.</span><span><a href="/privacy.html">Privacy Policy</a></span><span>Cedar Park · Leander · Round Rock · Georgetown · Pflugerville · Liberty Hill</span></div>
+    <div class="legal"><span>© <span id="yr"></span> VR Craft Handyman. All rights reserved.</span><span><a href="/privacy.html">Privacy Policy</a></span><span>Cedar Park · Leander · Round Rock · Georgetown · Pflugerville · Liberty Hill · Lago Vista · Wells Branch</span></div>
   </div>
 </footer>
 
